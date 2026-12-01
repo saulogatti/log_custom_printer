@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:log_custom_printer/src/config_log.dart';
 import 'package:log_custom_printer/src/extensions/date_time_log_helper.dart';
-import 'package:log_custom_printer/src/log_printer_locator.dart';
+import 'package:log_custom_printer/src/log_printer_service.dart';
 import 'package:log_custom_printer/src/utils/logger_ansi_color.dart';
 import 'package:meta/meta.dart';
 
@@ -86,10 +86,10 @@ class LoggerObjectBase(
     return _logHeader;
   }
 
-  /// Sends the log using the configured service from [fetchLogPrinterService].
+  /// Sends the log using the configured service from [getLogPrinterService].
   @mustCallSuper
   void sendLog() {
-    final logPrinterService = fetchLogPrinterService();
+    final logPrinterService = getLogPrinterService();
 
     logPrinterService.executePrint(this);
   }
