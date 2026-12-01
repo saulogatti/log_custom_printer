@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:log_custom_printer/log_custom_printer.dart';
+import 'package:log_custom_printer/src/log_printer_service.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -11,7 +12,7 @@ void main() {
     test('registers an enabled simple printer when nothing is registered', () {
       expect(GetIt.instance.isRegistered<LogPrinterService>(), isFalse);
 
-      final service = fetchLogPrinterService();
+      final service = getLogPrinterService();
 
       expect(GetIt.instance.isRegistered<LogPrinterService>(), isTrue);
       expect(service.logPrinter, isA<LogSimplePrint>());
@@ -21,7 +22,7 @@ void main() {
     test('returns the already registered service', () {
       registerLogPrinter(const LogWithColorPrint(), config: const ConfigLog());
 
-      final service = fetchLogPrinterService();
+      final service = getLogPrinterService();
 
       expect(service.logPrinter, isA<LogWithColorPrint>());
       expect(identical(service, GetIt.instance<LogPrinterService>()), isTrue);
