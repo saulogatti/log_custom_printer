@@ -87,5 +87,5 @@ export 'src/domain/query/log_sort_engine.dart';
 export 'src/extensions/date_time_log_helper.dart';
 export 'src/log_custom_printer_base.dart';
 export 'src/log_printer_locator.dart';
-export 'src/log_printer_service.dart' show LogPrinterService;
+export 'src/log_printer_service.dart' show LogPrinterService, getLogPrinterService;
 export 'src/utils/logger_ansi_color.dart';

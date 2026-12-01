@@ -1,6 +1,5 @@
 import 'package:get_it/get_it.dart';
 import 'package:log_custom_printer/log_custom_printer.dart';
-import 'package:log_custom_printer/src/log_printer_service.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -8,7 +7,7 @@ void main() {
     await GetIt.instance.reset();
   });
 
-  group('fetchLogPrinterService', () {
+  group('getLogPrinterService', () {
     test('registers an enabled simple printer when nothing is registered', () {
       expect(GetIt.instance.isRegistered<LogPrinterService>(), isFalse);
 
@@ -26,6 +25,14 @@ void main() {
 
       expect(service.logPrinter, isA<LogWithColorPrint>());
       expect(identical(service, GetIt.instance<LogPrinterService>()), isTrue);
+    });
+
+    test('keeps the deprecated fetchLogPrinterService alias compatible', () {
+      registerLogPrinterColor();
+
+      // Exercise the public API used by clients that have not migrated yet.
+      // ignore: deprecated_member_use_from_same_package
+      expect(fetchLogPrinterService(), same(getLogPrinterService()));
     });
   });
 

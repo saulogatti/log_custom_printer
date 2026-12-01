@@ -7,6 +7,10 @@ import 'package:log_custom_printer/src/domain/log_printers/log_simple_print.dart
 import 'package:log_custom_printer/src/domain/log_printers/log_with_color_print.dart';
 import 'package:log_custom_printer/src/log_printer_service.dart';
 
+/// Returns the log printer service via [getLogPrinterService].
+@Deprecated('Use getLogPrinterService() instead.')
+LogPrinterService fetchLogPrinterService() => getLogPrinterService();
+
 /// Registers a [LogPrinterBase] in get_it for dependency injection.
 ///
 /// Call this during startup before any logging operation.
