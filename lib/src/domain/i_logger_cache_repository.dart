@@ -25,8 +25,14 @@ abstract interface class ILoggerCacheRepository {
   /// Removes logs by severity type.
   Future<void> clearLogsByType(EnumLoggerType type);
 
+  /// Deletes a log entry by ID.
+  Future<void> deleteLogById(int id);
+
   /// Returns all stored logs.
   Future<List<LoggerObjectBase>> getAllLogs();
+
+  /// Returns a log entry by ID.
+  Future<LoggerObjectBase?> getLogById(int id);
 
   /// Returns logs filtered by severity type.
   Future<List<LoggerObjectBase>> getLogsByType(EnumLoggerType type);
@@ -36,10 +42,4 @@ abstract interface class ILoggerCacheRepository {
 
   /// Imports log entries from raw [content] and [format].
   Future<void> importLogs(String content, ExportFormat format);
-
-  /// Deletes a log entry by ID.
-  Future<void> deleteLogById(int id);
-
-  /// Returns a log entry by ID.
-  Future<LoggerObjectBase?> getLogById(int id);
 }

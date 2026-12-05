@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.0
+
+- Feature: added `getLogPrinterService` to get the registered `LogPrinterService` from `get_it`.
+- Refactor: updated documentation to reflect the new features.
+- Fix: small bug fixes and stability improvements.
+
 ## 3.4.1
 
 - Fix: corrected the problem of serializing the `ErrorLog` with `object` parameter in the json file.

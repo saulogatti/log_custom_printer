@@ -1,9 +1,21 @@
-import 'package:log_custom_printer/src/config_log.dart';
-import 'package:log_custom_printer/src/data/cache/logger_cache_repository_impl.dart';
-import 'package:log_custom_printer/src/data/cache/logger_persistence_service.dart';
-import 'package:log_custom_printer/src/domain/i_logger_cache_repository.dart';
-import 'package:log_custom_printer/src/domain/logs_object/logger_object.dart';
-import 'package:log_custom_printer/src/log_custom_printer_base.dart';
+import 'package:get_it/get_it.dart';
+import 'package:log_custom_printer/log_custom_printer.dart';
+
+/// Resolves the registered [LogPrinterService] from get_it.
+///
+/// Used internally by [LoggerObjectBase.sendLog] to obtain the configured log service.
+///
+/// If [LogPrinterService] is not registered yet, a default simple printer is registered.
+/// You should still call [registerLogPrinter] at app startup to keep behavior explicit and predictable.
+///
+/// {@category Core}
+LogPrinterService getLogPrinterService() {
+  final getIt = GetIt.instance;
+  if (!getIt.isRegistered<LogPrinterService>()) {
+    registerLogPrinter(const LogSimplePrint(), config: const ConfigLog(enableLog: true));
+  }
+  return getIt<LogPrinterService>();
+}
 
 /// Central service responsible for log output and storage flow.
 ///
