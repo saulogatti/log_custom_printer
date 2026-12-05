@@ -26,7 +26,7 @@
   <ol class="breadcrumbs gt-separated dark hidden-xs">
     <li><a href="../index.html">log_custom_printer</a></li>
     <li><a href="../log_custom_printer/">log_custom_printer.dart</a></li>
-    <li class="self-crumb">fetchLogPrinterService function</li>
+    <li class="self-crumb"><span class="deprecated">fetchLogPrinterService</span> function</li>
   </ol>
   <div class="self-name">fetchLogPrinterService</div>
   <form class="search navbar-right" role="search">
@@ -48,39 +48,35 @@
       data-above-sidebar="log_custom_printer&#47;log_custom_printer-library-sidebar.html"
       data-below-sidebar="">
       <div>
-  <div id="external-links" class="btn-group"><a title="View source code" class="source-link" href="https://github.com/saulogatti/log_custom_printer/blob/main/lib/src/log_printer_locator.dart#L20"><span class="material-symbols-outlined">description</span></a></div>
+  <div id="external-links" class="btn-group"><a title="View source code" class="source-link" href="https://github.com/saulogatti/log_custom_printer/blob/main/lib/src/log_printer_locator.dart#L12"><span class="material-symbols-outlined">description</span></a></div>
 <h1><span class="kind-function">fetchLogPrinterService</span> function 
  
-    <span class="category core---sistema-de-logging cp-0 linked" title="This is part of the Core - Sistema de Logging topic."><a href="../topics/Core-topic.html">Core&nbsp;-&nbsp;Sistema&nbsp;de&nbsp;Logging</a></span>
 </h1></div>
 
     <section class="multi-line-signature">
         
+  <div>
+    <ol class="annotation-list">
+        <li>@<a href="https://api.dart.dev/stable/3.14.2/dart-core/Deprecated/Deprecated.html">Deprecated</a>(&#39;Use getLogPrinterService() instead.&#39;)</li>
+    </ol>
+  </div>
 <span class="returntype"><a href="../log_custom_printer/LogPrinterService-class.html">LogPrinterService</a></span>
-<span class="name ">fetchLogPrinterService</span>(<wbr>)
+<span class="name deprecated">fetchLogPrinterService</span>(<wbr>)
 
         
 
     </section>
     
 <section class="desc markdown">
-  <p>Resolves the registered <a href="../log_custom_printer/LogPrinterService-class.html">LogPrinterService</a> from get_it.</p>
-<p>Used internally by <a href="../log_custom_printer/LoggerObjectBase/sendLog.html">LoggerObjectBase.sendLog</a> to obtain the configured log service.</p>
-<p>If <a href="../log_custom_printer/LogPrinterService-class.html">LogPrinterService</a> is not registered yet, a default simple printer is registered.
-You should still call <a href="../log_custom_printer/registerLogPrinter.html">registerLogPrinter</a> at app startup to keep behavior explicit and predictable.</p>
+  <p>Returns the log printer service via <a href="../log_custom_printer/getLogPrinterService.html">getLogPrinterService</a>.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">LogPrinterService fetchLogPrinterService() {
-  final getIt = GetIt.instance;
-  if (!getIt.isRegistered&lt;LogPrinterService&gt;()) {
-    registerLogPrinter(const LogSimplePrint(), config: const ConfigLog(enableLog: true));
-  }
-  return getIt&lt;LogPrinterService&gt;();
-}</code></pre>
+  <pre class="language-dart"><code class="language-dart">@Deprecated(&#39;Use getLogPrinterService() instead.&#39;)
+LogPrinterService fetchLogPrinterService() =&gt; getLogPrinterService();</code></pre>
 </section>
 
 
@@ -95,7 +91,7 @@ You should still call <a href="../log_custom_printer/registerLogPrinter.html">re
 <ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
     <li><a href="../index.html">log_custom_printer</a></li>
     <li><a href="../log_custom_printer/">log_custom_printer</a></li>
-    <li class="self-crumb">fetchLogPrinterService function</li>
+    <li class="self-crumb"><span class="deprecated">fetchLogPrinterService</span> function</li>
 </ol>
 
     <h5>log_custom_printer library</h5>
@@ -107,7 +103,7 @@ You should still call <a href="../log_custom_printer/registerLogPrinter.html">re
 <footer>
   <span class="no-break">
     log_custom_printer
-      3.4.1
+      3.5.0
   </span>
   
 </footer>

@@ -236,8 +236,8 @@ enables JSON persistence; omitting it keeps logs in memory only.</p>
   <section class="summary offset-anchor" id="functions">
     <h2>Functions</h2>
     <dl class="callables">
-      <dt id="fetchLogPrinterService" class="callable">
-  <span class="name"><a href="../log_custom_printer/fetchLogPrinterService.html">fetchLogPrinterService</a></span><span class="signature">(<wbr>)
+      <dt id="getLogPrinterService" class="callable">
+  <span class="name"><a href="../log_custom_printer/getLogPrinterService.html">getLogPrinterService</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; <a href="../log_custom_printer/LogPrinterService-class.html">LogPrinterService</a></span>
   </span>
   
@@ -251,7 +251,7 @@ enables JSON persistence; omitting it keeps logs in memory only.</p>
 </dd>
 
       <dt id="registerLogPrinter" class="callable">
-  <span class="name"><a href="../log_custom_printer/registerLogPrinter.html">registerLogPrinter</a></span><span class="signature">(<wbr><span class="parameter" id="registerLogPrinter-param-printer"><span class="type-annotation"><a href="../log_custom_printer/LogPrinterBase-class.html">LogPrinterBase</a></span> <span class="parameter-name">printer</span>, {</span><span class="parameter" id="registerLogPrinter-param-config"><span>required</span> <span class="type-annotation"><a href="../log_custom_printer/ConfigLog-class.html">ConfigLog</a></span> <span class="parameter-name">config</span>, </span><span class="parameter" id="registerLogPrinter-param-cacheRepository"><span class="type-annotation"><a href="../log_custom_printer/ILoggerCacheRepository-class.html">ILoggerCacheRepository</a>?</span> <span class="parameter-name">cacheRepository</span>, </span><span class="parameter" id="registerLogPrinter-param-maxLogsInCache"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxLogsInCache</span> = <span class="default-value">100</span></span>})
+  <span class="name"><a href="../log_custom_printer/registerLogPrinter.html">registerLogPrinter</a></span><span class="signature">(<wbr><span class="parameter" id="registerLogPrinter-param-printer"><span class="type-annotation"><a href="../log_custom_printer/LogPrinterBase-class.html">LogPrinterBase</a></span> <span class="parameter-name">printer</span>, {</span><span class="parameter" id="registerLogPrinter-param-config"><span>required</span> <span class="type-annotation"><a href="../log_custom_printer/ConfigLog-class.html">ConfigLog</a></span> <span class="parameter-name">config</span>, </span><span class="parameter" id="registerLogPrinter-param-cacheRepository"><span class="type-annotation"><a href="../log_custom_printer/ILoggerCacheRepository-class.html">ILoggerCacheRepository</a>?</span> <span class="parameter-name">cacheRepository</span>, </span><span class="parameter" id="registerLogPrinter-param-maxLogsInCache"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.2/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxLogsInCache</span> = <span class="default-value">100</span></span>})
     <span class="returntype parameter">&#8594; <a href="../log_custom_printer/LoggerPersistenceService-class.html">LoggerPersistenceService</a></span>
   </span>
   
@@ -265,7 +265,7 @@ enables JSON persistence; omitting it keeps logs in memory only.</p>
 </dd>
 
       <dt id="registerLogPrinterColor" class="callable">
-  <span class="name"><a href="../log_custom_printer/registerLogPrinterColor.html">registerLogPrinterColor</a></span><span class="signature">(<wbr>{<span class="parameter" id="registerLogPrinterColor-param-config"><span class="type-annotation"><a href="../log_custom_printer/ConfigLog-class.html">ConfigLog</a>?</span> <span class="parameter-name">config</span>, </span><span class="parameter" id="registerLogPrinterColor-param-maxLogsInCache"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxLogsInCache</span> = <span class="default-value">100</span>, </span><span class="parameter" id="registerLogPrinterColor-param-cacheFilePath"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cacheFilePath</span></span>})
+  <span class="name"><a href="../log_custom_printer/registerLogPrinterColor.html">registerLogPrinterColor</a></span><span class="signature">(<wbr>{<span class="parameter" id="registerLogPrinterColor-param-config"><span class="type-annotation"><a href="../log_custom_printer/ConfigLog-class.html">ConfigLog</a>?</span> <span class="parameter-name">config</span>, </span><span class="parameter" id="registerLogPrinterColor-param-maxLogsInCache"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.2/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxLogsInCache</span> = <span class="default-value">100</span>, </span><span class="parameter" id="registerLogPrinterColor-param-cacheFilePath"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.2/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cacheFilePath</span></span>})
     <span class="returntype parameter">&#8594; <a href="../log_custom_printer/LoggerPersistenceService-class.html">LoggerPersistenceService</a></span>
   </span>
   
@@ -279,7 +279,7 @@ enables JSON persistence; omitting it keeps logs in memory only.</p>
 </dd>
 
       <dt id="registerLogPrinterSimple" class="callable">
-  <span class="name"><a href="../log_custom_printer/registerLogPrinterSimple.html">registerLogPrinterSimple</a></span><span class="signature">(<wbr>{<span class="parameter" id="registerLogPrinterSimple-param-config"><span class="type-annotation"><a href="../log_custom_printer/ConfigLog-class.html">ConfigLog</a>?</span> <span class="parameter-name">config</span>, </span><span class="parameter" id="registerLogPrinterSimple-param-maxLogsInCache"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxLogsInCache</span> = <span class="default-value">100</span>, </span><span class="parameter" id="registerLogPrinterSimple-param-cacheFilePath"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cacheFilePath</span></span>})
+  <span class="name"><a href="../log_custom_printer/registerLogPrinterSimple.html">registerLogPrinterSimple</a></span><span class="signature">(<wbr>{<span class="parameter" id="registerLogPrinterSimple-param-config"><span class="type-annotation"><a href="../log_custom_printer/ConfigLog-class.html">ConfigLog</a>?</span> <span class="parameter-name">config</span>, </span><span class="parameter" id="registerLogPrinterSimple-param-maxLogsInCache"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.2/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxLogsInCache</span> = <span class="default-value">100</span>, </span><span class="parameter" id="registerLogPrinterSimple-param-cacheFilePath"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.2/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cacheFilePath</span></span>})
     <span class="returntype parameter">&#8594; <a href="../log_custom_printer/LoggerPersistenceService-class.html">LoggerPersistenceService</a></span>
   </span>
   
@@ -358,7 +358,7 @@ enables JSON persistence; omitting it keeps logs in memory only.</p>
 
 
     <li class="section-title"><a href="../topics/Core-topic.html#functions">Functions</a></li>
-      <li><a href="../log_custom_printer/fetchLogPrinterService.html">fetchLogPrinterService</a></li>
+      <li><a href="../log_custom_printer/getLogPrinterService.html">getLogPrinterService</a></li>
       <li><a href="../log_custom_printer/registerLogPrinter.html">registerLogPrinter</a></li>
       <li><a href="../log_custom_printer/registerLogPrinterColor.html">registerLogPrinterColor</a></li>
       <li><a href="../log_custom_printer/registerLogPrinterSimple.html">registerLogPrinterSimple</a></li>
@@ -373,7 +373,7 @@ enables JSON persistence; omitting it keeps logs in memory only.</p>
 <footer>
   <span class="no-break">
     log_custom_printer
-      3.4.1
+      3.5.0
   </span>
   
 </footer>
