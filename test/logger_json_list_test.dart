@@ -38,50 +38,50 @@ void main() {
     test('decodes JSON WarningLog', () {
       final file = File('test/data_logs/warning.json');
       expect(file.existsSync(), isTrue);
-      final dataStr = file.readAsStringSync();
-      final jsonTestWarning = jsonDecode(dataStr);
+      final String dataStr = file.readAsStringSync();
+      final Object? jsonTestWarning = jsonDecode(dataStr);
       final decoded = jsonTestWarning;
 
       expect(decoded, isA<Map<String, dynamic>>());
-      final loggerJsonList = LoggerJsonListType.fromJson(decoded as Map<String, dynamic>);
+      final loggerJsonList = LoggerJsonListType.fromJson(decoded! as Map<String, dynamic>);
       expect(loggerJsonList.loggerEntries.length, greaterThan(0));
       expect(loggerJsonList.loggerEntries.first, isA<WarningLog>());
     });
     test('decodes JSON DebugLog', () {
       final file = File('test/data_logs/debug.json');
       expect(file.existsSync(), isTrue);
-      final dataStr = file.readAsStringSync();
-      final jsonTestDebug = jsonDecode(dataStr);
+      final String dataStr = file.readAsStringSync();
+      final Object? jsonTestDebug = jsonDecode(dataStr);
       final decoded = jsonTestDebug;
 
       expect(decoded, isA<Map<String, dynamic>>());
-      final loggerJsonList = LoggerJsonListType.fromJson(decoded as Map<String, dynamic>);
+      final loggerJsonList = LoggerJsonListType.fromJson(decoded! as Map<String, dynamic>);
       expect(loggerJsonList.loggerEntries.length, greaterThan(0));
       expect(loggerJsonList.loggerEntries.first, isA<DebugLog>());
     });
     test('decodes JSON InfoLog', () {
       final file = File('test/data_logs/info.json');
       expect(file.existsSync(), isTrue);
-      final dataStr = file.readAsStringSync();
-      final jsonTestInfo = jsonDecode(dataStr);
+      final String dataStr = file.readAsStringSync();
+      final Object? jsonTestInfo = jsonDecode(dataStr);
 
       final decoded = jsonTestInfo;
 
       expect(decoded, isA<Map<String, dynamic>>());
-      final loggerJsonList = LoggerJsonListType.fromJson(decoded as Map<String, dynamic>);
+      final loggerJsonList = LoggerJsonListType.fromJson(decoded! as Map<String, dynamic>);
       expect(loggerJsonList.loggerEntries.length, greaterThan(0));
       expect(loggerJsonList.loggerEntries.first, isA<InfoLog>());
     });
     test('decodes JSON ErrorLog', () {
       final file = File('test/data_logs/error.json');
       expect(file.existsSync(), isTrue);
-      final dataStr = file.readAsStringSync();
-      final jsonTestError = jsonDecode(dataStr);
+      final String dataStr = file.readAsStringSync();
+      final Object? jsonTestError = jsonDecode(dataStr);
       final decoded = jsonTestError;
       // final decoded = jsonDecode(jsonStr);
 
       expect(decoded, isA<Map<String, dynamic>>());
-      final loggerJsonList = LoggerJsonListType.fromJson(decoded as Map<String, dynamic>);
+      final loggerJsonList = LoggerJsonListType.fromJson(decoded! as Map<String, dynamic>);
       expect(loggerJsonList.loggerEntries.length, greaterThan(0));
       expect(loggerJsonList.loggerEntries.first, isA<ErrorLog>());
     });

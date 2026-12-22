@@ -51,12 +51,12 @@ void main() {
     });
 
     test('logs from the mixin are stored in the cache', () async {
-      final persistence = GetIt.instance<LogPrinterService>().cacheRepository;
+      final LoggerPersistenceService persistence = GetIt.instance<LogPrinterService>().cacheRepository;
 
       _Service().logWarning('stored');
       await pumpEventQueue();
 
-      final warnings = await persistence.getLogsByType(EnumLoggerType.warning);
+      final List<LoggerObjectBase> warnings = await persistence.getLogsByType(EnumLoggerType.warning);
       expect(warnings.single.className, equals('_Service'));
     });
   });

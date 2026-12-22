@@ -20,19 +20,19 @@ extension DateTimeLoggingExtensions on DateTime {
   /// Formats date as `dd/MM/yyyy`.
   String onlyDate() {
     final now = this;
-    final day = twoDigits(now.day);
-    final month = twoDigits(now.month);
-    final year = now.year;
+    final String day = twoDigits(now.day);
+    final String month = twoDigits(now.month);
+    final int year = now.year;
     return '$day/$month/$year';
   }
 
   /// Formats time as `HH:mm:ss.SSS`.
   String onlyTime() {
     final now = this;
-    final h = twoDigits(now.hour);
-    final min = twoDigits(now.minute);
-    final sec = twoDigits(now.second);
-    final ms = threeDigits(now.millisecond);
+    final String h = twoDigits(now.hour);
+    final String min = twoDigits(now.minute);
+    final String sec = twoDigits(now.second);
+    final String ms = threeDigits(now.millisecond);
     return '$h:$min:$sec.$ms';
   }
 

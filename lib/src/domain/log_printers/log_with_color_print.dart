@@ -10,14 +10,14 @@ class const LogWithColorPrint() extends LogPrinterBase {
   /// Prints formatted log block using `dart:developer.log`.
   @override
   void printLog(LoggerObjectBase log) {
-    final separator = log.getColor().call('=-=-=-=-=-=-=-=-=-=-=--==-=-=-=-=-=-=-=-=-=-=-=-=-=-');
+    final String separator = log.getColor().call('=-=-=-=-=-=-=-=-=-=-=--==-=-=-=-=-=-=-=-=-=-=-=-=-=-');
 
-    final start = log.getStartLog();
+    final String start = log.getStartLog();
     final messageLog = <String>[' ', separator];
     messageLog.add(log.getMessage());
     messageLog.add(separator);
 
-    final logFormated = messageLog.join('\n');
+    final String logFormated = messageLog.join('\n');
 
     dev.log(logFormated, name: start);
   }

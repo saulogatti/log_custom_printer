@@ -29,7 +29,7 @@ void main() {
     }
 
     test('prints and caches allowed logs when enabled', () async {
-      final service = buildService(const ConfigLog(enableLog: true));
+      final LogPrinterService service = buildService(const ConfigLog(enableLog: true));
 
       service.executePrint(DebugLog('debug'));
       service.executePrint(InfoLog('info'));
@@ -37,12 +37,12 @@ void main() {
       await pumpEventQueue();
 
       expect(printer.printed.map((log) => log.message), equals(['debug', 'info', 'warning']));
-      final cached = await service.cacheRepository.getAllLogs();
+      final List<LoggerObjectBase> cached = await service.cacheRepository.getAllLogs();
       expect(cached, hasLength(3));
     });
 
     test('ignores non-error logs when disabled', () async {
-      final service = buildService(const ConfigLog());
+      final LogPrinterService service = buildService(const ConfigLog());
 
       service.executePrint(DebugLog('debug'));
       service.executePrint(InfoLog('info'));
@@ -54,18 +54,18 @@ void main() {
     });
 
     test('prints and caches ErrorLog even when disabled', () async {
-      final service = buildService(const ConfigLog());
+      final LogPrinterService service = buildService(const ConfigLog());
 
       service.executePrint(ErrorLog('boom', StackTrace.empty));
       await pumpEventQueue();
 
       expect(printer.printed.single, isA<ErrorLog>());
-      final cached = await service.cacheRepository.getLogsByType(EnumLoggerType.error);
+      final List<LoggerObjectBase> cached = await service.cacheRepository.getLogsByType(EnumLoggerType.error);
       expect(cached.single.message, equals('boom'));
     });
 
     test('accepts every type when onlyClasses is empty', () async {
-      final service = buildService(const ConfigLog(enableLog: true, onlyClasses: {}));
+      final LogPrinterService service = buildService(const ConfigLog(enableLog: true, onlyClasses: {}));
 
       service.executePrint(DebugLog('debug'));
       service.executePrint(InfoLog('info'));
@@ -77,7 +77,7 @@ void main() {
     });
 
     test('drops types not listed in onlyClasses', () async {
-      final service = buildService(const ConfigLog(enableLog: true, onlyClasses: {WarningLog}));
+      final LogPrinterService service = buildService(const ConfigLog(enableLog: true, onlyClasses: {WarningLog}));
 
       service.executePrint(DebugLog('debug'));
       service.executePrint(InfoLog('info'));
@@ -89,7 +89,7 @@ void main() {
     });
 
     test('processes ErrorLog exactly once when it is also in onlyClasses', () async {
-      final service = buildService(const ConfigLog(enableLog: true, onlyClasses: {ErrorLog}));
+      final LogPrinterService service = buildService(const ConfigLog(enableLog: true, onlyClasses: {ErrorLog}));
 
       service.executePrint(ErrorLog('boom', StackTrace.empty));
       await pumpEventQueue();
@@ -120,13 +120,13 @@ void main() {
     });
 
     test('routes logs to the registered printer and cache', () async {
-      final persistence = registerLogPrinter(printer, config: const ConfigLog(enableLog: true));
+      final LoggerPersistenceService persistence = registerLogPrinter(printer, config: const ConfigLog(enableLog: true));
 
       InfoLog('hello').sendLog();
       await pumpEventQueue();
 
       expect(printer.printed.single.message, equals('hello'));
-      final cached = await persistence.getLogsByType(EnumLoggerType.info);
+      final List<LoggerObjectBase> cached = await persistence.getLogsByType(EnumLoggerType.info);
       expect(cached.single.message, equals('hello'));
     });
   });

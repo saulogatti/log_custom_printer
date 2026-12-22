@@ -42,7 +42,7 @@ void main() {
     test('wraps messages with ANSI codes', () {
       const ansiColor = LoggerAnsiColor(enumAnsiColors: EnumAnsiColors.green);
 
-      final formatted = ansiColor('message');
+      final String formatted = ansiColor('message');
       final expected =
           '${LoggerAnsiColor.ansiEsc}${EnumAnsiColors.green.getFgColor()}mmessage${LoggerAnsiColor.ansiDefault}';
 
@@ -58,7 +58,7 @@ void main() {
     test('JSON round-trip keeps the color', () {
       const ansiColor = LoggerAnsiColor(enumAnsiColors: EnumAnsiColors.magenta);
 
-      final json = ansiColor.toJson();
+      final Map<String, dynamic> json = ansiColor.toJson();
       final restored = LoggerAnsiColor.fromJson(json);
 
       expect(json['enumAnsiColors'], equals('magenta'));
@@ -75,10 +75,10 @@ void main() {
 ''';
       final stackTrace = StackTrace.fromString(stackTraceString);
 
-      final map = stackTrace.stackInMap(3);
+      final Map<String, dynamic> map = stackTrace.stackInMap(3);
       expect(map, equals({'#0': 'MyClass.method (package:my_app/src/file.dart:10:3)'}));
 
-      final formatted = stackTrace.formatStackTrace(
+      final String formatted = stackTrace.formatStackTrace(
         const LoggerAnsiColor(enumAnsiColors: EnumAnsiColors.red),
         3,
       );
@@ -92,7 +92,7 @@ void main() {
         List.generate(10, (i) => '#$i      f$i (package:app/f$i.dart:1:1)').join('\n'),
       );
 
-      final map = stackTrace.stackInMap(3);
+      final Map<String, dynamic> map = stackTrace.stackInMap(3);
 
       expect(map.keys, equals(['#0', '#1', '#2']));
       expect(map['#2'], equals('f2 (package:app/f2.dart:1:1)'));
@@ -101,7 +101,7 @@ void main() {
     test('formats without color when no color is given', () {
       final stackTrace = StackTrace.fromString('#0      main (package:app/main.dart:1:1)');
 
-      final formatted = stackTrace.formatStackTrace(null, 5);
+      final String formatted = stackTrace.formatStackTrace(null, 5);
 
       expect(formatted, equals('#0 main (package:app/main.dart:1:1)'));
     });
@@ -125,7 +125,7 @@ main.dart.js 2:3                         main
 ''';
       final stackTrace = StackTrace.fromString(stackTraceString);
 
-      final map = stackTrace.stackInMap();
+      final Map<String, dynamic> map = stackTrace.stackInMap();
 
       expect(map.values, hasLength(2));
       expect(map['#0'], startsWith('package:my_app/src/file.dart 10:3'));

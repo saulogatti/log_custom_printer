@@ -17,7 +17,7 @@ void main() {
       );
       final filter = LoggerFilter(query: query);
 
-      final result = filter.apply(allLogs);
+      final List<LoggerObjectBase> result = filter.apply(allLogs);
 
       expect(result, hasLength(1));
       expect(result.first, isA<ErrorLog>());
@@ -31,7 +31,7 @@ void main() {
       );
       final filter = LoggerFilter(query: query);
 
-      final result = filter.apply(allLogs);
+      final List<LoggerObjectBase> result = filter.apply(allLogs);
 
       expect(result, hasLength(3));
       expect(result[0], equals(info1));
@@ -47,7 +47,7 @@ void main() {
       );
       final filter = LoggerFilter(query: query);
 
-      final result = filter.apply(allLogs);
+      final List<LoggerObjectBase> result = filter.apply(allLogs);
 
       expect(result, hasLength(3));
       expect(result[0], equals(error1));
@@ -59,7 +59,7 @@ void main() {
       const query = LogQuery();
       final filter = LoggerFilter(query: query);
 
-      final result = filter.apply(allLogs);
+      final List<LoggerObjectBase> result = filter.apply(allLogs);
 
       expect(result, equals(allLogs));
     });
@@ -68,7 +68,7 @@ void main() {
       const query = LogQuery(sortField: LogSortField.date, sortDirection: SortDirection.asc);
       final filter = LoggerFilter(query: query);
 
-      final result = filter.apply(allLogs);
+      final List<LoggerObjectBase> result = filter.apply(allLogs);
 
       expect(result, hasLength(3));
       expect(result[0], equals(info1));

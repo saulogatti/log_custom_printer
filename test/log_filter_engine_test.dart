@@ -30,21 +30,21 @@ void main() {
   group('LogFilterEngine.apply', () {
     test('returns all logs when query is empty', () {
       const query = LogQuery();
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result.length, equals(4));
       expect(result, equals(logs));
     });
 
     test('filters by single log type', () {
       const query = LogQuery(types: {EnumLoggerType.error});
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result.length, equals(1));
       expect(result.first, isA<ErrorLog>());
     });
 
     test('filters by multiple log types', () {
       const query = LogQuery(types: {EnumLoggerType.debug, EnumLoggerType.info});
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result.length, equals(2));
       expect(result.any((l) => l is DebugLog), isTrue);
       expect(result.any((l) => l is InfoLog), isTrue);
@@ -52,7 +52,7 @@ void main() {
 
     test('filters by start date (inclusive)', () {
       final query = LogQuery(start: date3);
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result.length, equals(2));
       expect(result.any((l) => l is WarningLog), isTrue);
       expect(result.any((l) => l is ErrorLog), isTrue);
@@ -60,7 +60,7 @@ void main() {
 
     test('filters by end date (exclusive)', () {
       final query = LogQuery(end: date3);
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result.length, equals(2));
       expect(result.any((l) => l is DebugLog), isTrue);
       expect(result.any((l) => l is InfoLog), isTrue);
@@ -68,7 +68,7 @@ void main() {
 
     test('filters by date range', () {
       final query = LogQuery(start: date2, end: date4);
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result.length, equals(2));
       expect(result.any((l) => l is InfoLog), isTrue);
       expect(result.any((l) => l is WarningLog), isTrue);
@@ -80,7 +80,7 @@ void main() {
         start: date2,
         end: date4,
       );
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       // Info and Warning are in range. Error is NOT (exclusive end).
       expect(result.length, equals(2));
       expect(result.any((l) => l is InfoLog), isTrue);
@@ -89,19 +89,19 @@ void main() {
 
     test('returns empty list when no logs match', () {
       final query = LogQuery(types: {EnumLoggerType.debug}, start: date4);
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result, isEmpty);
     });
 
     test('returns empty list when input list is empty', () {
       const query = LogQuery(types: {EnumLoggerType.debug});
-      final result = engine.apply([], query);
+      final List<LoggerObjectBase> result = engine.apply([], query);
       expect(result, isEmpty);
     });
 
     test('handles empty types set as no type filter', () {
       const query = LogQuery(types: {});
-      final result = engine.apply(logs, query);
+      final List<LoggerObjectBase> result = engine.apply(logs, query);
       expect(result.length, equals(4));
     });
   });

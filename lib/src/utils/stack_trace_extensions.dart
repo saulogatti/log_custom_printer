@@ -15,11 +15,11 @@ final _stackTraceLineRegex = RegExp(r'#\d+\s+');
 extension StackTraceSdk on StackTrace {
   /// Formats stack trace lines with optional color and max line count.
   String formatStackTrace(LoggerAnsiColor? sdkLevel, int linesCount) {
-    final lines = _getCleanedLines(linesCount);
+    final List<String> lines = _getCleanedLines(linesCount);
     final formatted = <String>[];
 
     for (var count = 0; count < lines.length; count++) {
-      final line = lines[count];
+      final String line = lines[count];
       if (sdkLevel != null) {
         formatted.add(sdkLevel.call('#$count $line'));
       } else {
@@ -37,22 +37,22 @@ extension StackTraceSdk on StackTrace {
   /// Converts stack trace to a map (`#0`, `#1`, ...).
   Map<String, dynamic> stackInMap([int linesCount = 8]) {
     final map = <String, String>{};
-    final lines = _getCleanedLines(linesCount);
+    final List<String> lines = _getCleanedLines(linesCount);
 
     for (var count = 0; count < lines.length; count++) {
-      final line = lines[count];
+      final String line = lines[count];
       map['#$count'] = line;
     }
     return map;
   }
 
   bool _discardBrowserStacktraceLine(String line) {
-    final match = _browserStackTraceRegex.matchAsPrefix(line);
+    final Match? match = _browserStackTraceRegex.matchAsPrefix(line);
     if (match == null) {
       return false;
     }
     // The regex strips a leading `package:`, so `package:flutter/...` arrives as `flutter/...`.
-    final segment = match.group(1)!;
+    final String segment = match.group(1)!;
     if (segment.startsWith('#')) {
       // Device frames (`#0 ...`) are handled by [_discardDeviceStacktraceLine].
       return false;
@@ -66,11 +66,11 @@ extension StackTraceSdk on StackTrace {
   }
 
   bool _discardDeviceStacktraceLine(String line) {
-    final match = _deviceStackTraceRegex.matchAsPrefix(line);
+    final Match? match = _deviceStackTraceRegex.matchAsPrefix(line);
     if (match == null) {
       return false;
     }
-    final segment = match.group(2)!;
+    final String segment = match.group(2)!;
     if (segment.startsWith('package:logger') ||
         segment.startsWith('package:flutter') ||
         segment.startsWith('dart:')) {
@@ -81,8 +81,8 @@ extension StackTraceSdk on StackTrace {
   }
 
   List<String> _getCleanedLines(int linesCount) {
-    final lines = _getLines();
-    var stackTraceLength = lines.length;
+    final List<String> lines = _getLines();
+    int stackTraceLength = lines.length;
     if (stackTraceLength > linesCount) {
       stackTraceLength = linesCount;
     }

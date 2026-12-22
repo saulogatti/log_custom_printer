@@ -16,6 +16,13 @@ final class LoggerCacheRepositoryImpl({
   /// Optional base directory for file persistence.
   final String? directoryToSave,
 }) implements ILoggerCacheRepository {
+  this {
+    if (directoryToSave != null) {
+      _loggerCache = LoggerCache(directoryToSave!, fileManagerType: FileManager());
+      _futureInitialization = _initialize();
+    }
+  }
+
   /// File cache manager.
   LoggerCache? _loggerCache;
 
@@ -25,18 +32,11 @@ final class LoggerCacheRepositoryImpl({
   /// Tracks persistent cache initialization.
   Future<void>? _futureInitialization;
 
-  this {
-    if (directoryToSave != null) {
-      _loggerCache = LoggerCache(directoryToSave!, fileManagerType: FileManager());
-      _futureInitialization = _initialize();
-    }
-  }
-
   /// Adds [log] to memory cache and optionally persists to disk.
   @override
   Future<void> addLog(LoggerObjectBase log) async {
     await _futureInitialization;
-    var loggerList = _loggerJsonList[log.enumLoggerType];
+    LoggerJsonListType? loggerList = _loggerJsonList[log.enumLoggerType];
     if (loggerList == null) {
       loggerList = LoggerJsonListType(
         type: log.enumLoggerType,
@@ -72,7 +72,7 @@ final class LoggerCacheRepositoryImpl({
   @override
   Future<void> deleteLogById(int id) async {
     await _futureInitialization;
-    for (final loggerList in _loggerJsonList.values) {
+    for (final LoggerJsonListType? loggerList in _loggerJsonList.values) {
       loggerList?.removeById(id);
     }
   }
@@ -81,7 +81,7 @@ final class LoggerCacheRepositoryImpl({
   Future<List<LoggerObjectBase>> getAllLogs() async {
     await _futureInitialization;
     final allLogs = <LoggerObjectBase>[];
-    for (final loggerList in _loggerJsonList.values) {
+    for (final LoggerJsonListType? loggerList in _loggerJsonList.values) {
       if (loggerList != null) {
         allLogs.addAll(loggerList.loggerEntries);
       }
@@ -93,13 +93,13 @@ final class LoggerCacheRepositoryImpl({
   Future<LoggerObjectBase?> getLogById(int id) async {
     await _futureInitialization;
     try {
-      for (final loggerList in _loggerJsonList.values) {
-        final logger = loggerList?.loggerEntries.firstWhere((logger) => logger.idLog == id);
+      for (final LoggerJsonListType? loggerList in _loggerJsonList.values) {
+        final LoggerObjectBase? logger = loggerList?.loggerEntries.firstWhere((logger) => logger.idLog == id);
         if (logger != null) {
           return logger;
         }
       }
-    } on StateError catch (_) {}
+    } on Exception catch (_) {}
     return null;
   }
 
@@ -107,7 +107,7 @@ final class LoggerCacheRepositoryImpl({
   @override
   Future<List<LoggerObjectBase>> getLogsByType(EnumLoggerType type) async {
     await _futureInitialization;
-    final loggerList = _loggerJsonList[type];
+    final LoggerJsonListType? loggerList = _loggerJsonList[type];
     if (loggerList != null) {
       return loggerList.loggerEntries;
     }
@@ -128,7 +128,7 @@ final class LoggerCacheRepositoryImpl({
   Future<void> _initialize() async {
     if (_loggerCache != null && !_loggerCache!.futureInitialization.isCompleted) {
       await _loggerCache!.futureInitialization.future;
-      final allLogs = await _loggerCache!.readAllLogs();
+      final Map<EnumLoggerType, LoggerJsonListType?>? allLogs = await _loggerCache!.readAllLogs();
       if (allLogs != null) {
         // readAllLogs already returns each list newest first.
         _loggerJsonList.addAll(allLogs);

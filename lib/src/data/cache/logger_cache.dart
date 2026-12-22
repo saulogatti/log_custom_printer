@@ -16,6 +16,11 @@ import 'package:path/path.dart' as path;
 ///
 /// {@category Utilities}
 final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
+  this {
+    _future = Completer<void>();
+    unawaited(_init(directory));
+  }
+
   /// Path to logs directory.
   String _directoryPath = 'logger';
 
@@ -28,11 +33,6 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
   void Function(Object error, StackTrace stackTrace)? onError;
 
   final String _extension = '.json';
-
-  this {
-    _future = Completer<void>();
-    unawaited(_init(directory));
-  }
 
   /// Completes when cache directory initialization finishes.
   Completer<void> get futureInitialization => _future;
@@ -50,15 +50,15 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
   /// Removes log file by [name] type.
   Future<void> clearLogByType(String name) async {
     await futureInitialization.future;
-    final fileName = _getPathFile(name);
+    final String fileName = _getPathFile(name);
     await _fileManagerType.deleteFile(fileName);
   }
 
   /// Exports [logs] to a file and returns bytes + file path.
   Future<(List<int>?, String?)> exportLogs(List<LoggerObjectBase> logs, ExportFormat format) async {
     await writeLogToFile('share.json', logs);
-    final pathFile = _getPathFile('share.json');
-    final objEncode = jsonEncode(logs);
+    final String pathFile = _getPathFile('share.json');
+    final String objEncode = jsonEncode(logs);
 
     return (utf8.encode(objEncode), pathFile);
   }
@@ -75,7 +75,7 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
       await futureInitialization.future;
       final directory = Directory(_directoryPath);
       if (await directory.exists()) {
-        final files = await directory
+        final List<File> files = await directory
             .list()
             .where((entity) => entity is File)
             .cast<File>()
@@ -84,11 +84,11 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
         for (final file in files) {
           if (file.path.endsWith(_extension)) {
             try {
-              final data = await _fileManagerType.readFile(file.path);
-              final mapJ = jsonDecode(data);
+              final String data = await _fileManagerType.readFile(file.path);
+              final Object? mapJ = jsonDecode(data);
               if (mapJ is Map) {
                 final loggerList = LoggerJsonListType.fromJson(Map.from(mapJ));
-                final typeLog = loggerList.type;
+                final EnumLoggerType typeLog = loggerList.type;
                 final haveList = allLogs[typeLog] != null;
                 if (haveList) {
                   allLogs[typeLog]!.mergeLoggerList(loggerList.loggerEntries);
@@ -116,9 +116,9 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
   /// (including [JsonUnsupportedObjectError]) are reported through [onError].
   Future<void> writeLogToFile(String fileName, Object loggerList) async {
     await futureInitialization.future;
-    final path = _getPathFile(fileName);
+    final String path = _getPathFile(fileName);
     try {
-      final objEncode = const JsonEncoder.withIndent('  ').convert(loggerList);
+      final String objEncode = const JsonEncoder.withIndent('  ').convert(loggerList);
 
       await _fileManagerType.writeFile(path, objEncode);
     } on Object catch (e, stack) {
@@ -133,20 +133,20 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
       throw ArgumentError('File name cannot be empty');
     }
 
-    final baseName = path.basename(fileName);
+    final String baseName = path.basename(fileName);
 
     if (baseName == '.' || baseName == '..') {
       throw ArgumentError('Invalid file name: $baseName');
     }
 
-    final sanitizedFileName = baseName.sanitizedFileName.formattedName;
+    final String sanitizedFileName = baseName.sanitizedFileName.formattedName;
 
     if (sanitizedFileName.isEmpty) {
       throw ArgumentError('File name became empty after sanitization');
     }
 
-    final fileJson = path.setExtension(sanitizedFileName, _extension);
-    final pathLog = path.join(_directoryPath, fileJson);
+    final String fileJson = path.setExtension(sanitizedFileName, _extension);
+    final String pathLog = path.join(_directoryPath, fileJson);
 
     return pathLog;
   }
@@ -164,7 +164,7 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
         );
       }
       // Normalizing drops trailing separators such as in `/tmp/`.
-      final pathDirectory = path.join(path.normalize(directory), 'loggerApp', 'logs');
+      final String pathDirectory = path.join(path.normalize(directory), 'loggerApp', 'logs');
       final directoryPath = Directory(pathDirectory);
       if (!await directoryPath.exists()) {
         await directoryPath.create(recursive: true);

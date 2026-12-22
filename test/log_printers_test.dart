@@ -20,13 +20,13 @@ void main() {
     test('prints one line with class name, timestamp and message', () {
       final log = InfoLog('server started', createdAt: fixedDate, typeClass: _Server);
 
-      final lines = _capturePrints(() => const LogSimplePrint().printLog(log));
+      final List<String> lines = _capturePrints(() => const LogSimplePrint().printLog(log));
 
       expect(lines, equals(['[_Server] 06/05/2024 07:08:09.010 server started']));
     });
 
     test('never emits ANSI codes', () {
-      final lines = _capturePrints(() {
+      final List<String> lines = _capturePrints(() {
         const LogSimplePrint()
           ..printLog(DebugLog('d'))
           ..printLog(WarningLog('w'))
@@ -46,7 +46,7 @@ void main() {
         typeClass: _Server,
       );
 
-      final lines = _capturePrints(() => const LogSimplePrint().printLog(log));
+      final List<String> lines = _capturePrints(() => const LogSimplePrint().printLog(log));
 
       expect(lines.single, startsWith('[_Server] '));
       expect(lines.single, contains('#0 = main (package:app/main.dart:1:1)'));
@@ -55,7 +55,7 @@ void main() {
 
   group('LogWithColorPrint', () {
     test('formats a log without using print', () {
-      final lines = _capturePrints(() {
+      final List<String> lines = _capturePrints(() {
         const LogWithColorPrint().printLog(ErrorLog('e', StackTrace.current));
       });
 
@@ -71,7 +71,7 @@ void main() {
     test('a disabled config prints only errors', () {
       registerLogPrinterSimple();
 
-      final lines = _capturePrints(() {
+      final List<String> lines = _capturePrints(() {
         DebugLog('hidden').sendLog();
         ErrorLog('visible', StackTrace.empty).sendLog();
       });

@@ -33,12 +33,16 @@ final LoggerPersistenceService plogger = registerLogPrinterColor(
 
 /// Example of how to use the LoggerClassMixin to log messages.
 class Person with LoggerClassMixin {
+  /// The age of the person.
+  new({required this.name, required this.age});
+
   /// The name of the person.
   final String name;
+
   final int age;
 
-  /// The age of the person.
-  Person({required this.name, required this.age});
+  @override
+  String get logTag => 'Person';
 
   /// Say hello to the person.
   void sayHello() {
@@ -48,10 +52,12 @@ class Person with LoggerClassMixin {
 
 /// Example of how to use the LoggerClassMixin to log messages.
 class Person2 extends Person {
-  Person2({required super.name, required super.age});
+  new({required super.name, required super.age});
+
+  @override
+  String get logTag => 'Person2';
 
   /// Say hello to the person.
-  @override
   @override
   void sayHello() {
     logWarning('Hello, my name is $name and I am $age years old');
@@ -59,7 +65,10 @@ class Person2 extends Person {
 }
 
 class Person3 extends Person {
-  Person3({required super.name, required super.age});
+  new({required super.name, required super.age});
+
+  @override
+  String get logTag => 'Person3';
   @override
   void sayHello() {
     logDebug('Hello, my name is $name and I am $age years old');

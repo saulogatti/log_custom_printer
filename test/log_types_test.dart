@@ -129,7 +129,7 @@ void main() {
       final stack = StackTrace.fromString('#0      main (package:app/main.dart:1:1)\n');
       final log = ErrorLog('error message', stack, createdAt: fixedDate);
 
-      final json = log.toJson();
+      final Map<String, dynamic> json = log.toJson();
       final restored = ErrorLog.fromJson(json);
 
       expect(json['stackTrace'], equals(stack.toString()));
@@ -152,7 +152,7 @@ void main() {
     });
 
     test('log types serialize only message, class and date', () {
-      final json = WarningLog('m', createdAt: fixedDate).toJson();
+      final Map<String, dynamic> json = WarningLog('m', createdAt: fixedDate).toJson();
 
       expect(json.keys, unorderedEquals(['message', 'className', 'logCreationDate']));
       expect(json['logCreationDate'], equals(fixedDate.toIso8601String()));
@@ -176,7 +176,7 @@ void main() {
     );
 
     test('appends the filtered stack frames without color', () {
-      final message = ErrorLog('failure', stack, createdAt: fixedDate).getMessage(withColor: false);
+      final String message = ErrorLog('failure', stack, createdAt: fixedDate).getMessage(withColor: false);
 
       expect(message, startsWith('03/02/2024 04:05:06.007 failure'));
       expect(message, contains('#0 = Service.run (package:app/service.dart:10:5)'));
@@ -186,22 +186,22 @@ void main() {
     });
 
     test('colors every line in red', () {
-      final message = ErrorLog('failure', stack).getMessage();
+      final String message = ErrorLog('failure', stack).getMessage();
 
-      for (final line in message.split('\n\t')) {
+      for (final String line in message.split('\n\t')) {
         expect(line, startsWith('${_ansiEscape}31m'));
         expect(line, endsWith(LoggerAnsiColor.ansiDefault));
       }
     });
 
     test('works with an empty stack trace', () {
-      final message = ErrorLog('failure', StackTrace.empty).getMessage(withColor: false);
+      final String message = ErrorLog('failure', StackTrace.empty).getMessage(withColor: false);
 
       expect(message, endsWith('failure'));
     });
 
     test('appends a non-null object in red', () {
-      final message = ErrorLog(
+      final String message = ErrorLog(
         'failure',
         StackTrace.empty,
         createdAt: fixedDate,

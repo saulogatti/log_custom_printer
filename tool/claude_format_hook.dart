@@ -5,21 +5,21 @@
 import 'dart:convert';
 import 'dart:io';
 
-const _generatedSuffixes = ['.g.dart', '.freezed.dart', '.mocks.dart'];
-
 Future<void> main() async {
-  final payload = jsonDecode(await stdin.transform(utf8.decoder).join());
+  final Object? payload = jsonDecode(await stdin.transform(utf8.decoder).join());
   if (payload is! Map<String, dynamic>) return;
 
-  final toolInput = payload['tool_input'];
-  final filePath = toolInput is Map<String, dynamic> ? toolInput['file_path'] : null;
+  final Object? toolInput = payload['tool_input'];
+  final Object? filePath = toolInput is Map<String, dynamic> ? toolInput['file_path'] : null;
   if (filePath is! String || !filePath.endsWith('.dart')) return;
   if (_generatedSuffixes.any(filePath.endsWith)) return;
   if (!File(filePath).existsSync()) return;
 
-  final result = await Process.run('dart', ['format', filePath], runInShell: true);
+  final ProcessResult result = await Process.run('dart', ['format', filePath], runInShell: true);
   if (result.exitCode != 0) {
     stderr.write(result.stderr);
     exitCode = result.exitCode;
   }
 }
+
+const _generatedSuffixes = ['.g.dart', '.freezed.dart', '.mocks.dart'];

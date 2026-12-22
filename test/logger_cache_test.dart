@@ -27,7 +27,7 @@ void main() {
       // Actually we can't easily test it directly if it's private.
       // But we can test writeLogToFile which calls it.
       await loggerCache.writeLogToFile('test_log', LoggerJsonListType(type: EnumLoggerType.debug));
-      final expectedPath = loggerCache.getPathFileForTest('test_log');
+      final String expectedPath = loggerCache.getPathFileForTest('test_log');
       final file = File(expectedPath);
       expect(await file.exists(), isTrue);
     });
@@ -37,14 +37,14 @@ void main() {
         'path${path.separator}separator',
         LoggerJsonListType(type: EnumLoggerType.debug),
       );
-      final expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'separator.json');
+      final String expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'separator.json');
       final file = File(expectedPath);
       expect(await file.exists(), isTrue);
     });
 
     test('_getPathFile should NOT throw for filename with .json', () async {
       await loggerCache.writeLogToFile('test.json', LoggerJsonListType(type: EnumLoggerType.debug));
-      final expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'test.json');
+      final String expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'test.json');
       final file = File(expectedPath);
       expect(await file.exists(), isTrue);
     });

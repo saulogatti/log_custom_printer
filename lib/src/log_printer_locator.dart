@@ -22,7 +22,7 @@ LoggerPersistenceService registerLogPrinter(
   ILoggerCacheRepository? cacheRepository,
   int maxLogsInCache = 100,
 }) {
-  final locator = GetIt.instance;
+  final GetIt locator = GetIt.instance;
   if (locator.isRegistered<LogPrinterService>()) {
     locator.unregister<LogPrinterService>();
   }

@@ -11,7 +11,7 @@ void main() {
     test('registers an enabled simple printer when nothing is registered', () {
       expect(GetIt.instance.isRegistered<LogPrinterService>(), isFalse);
 
-      final service = getLogPrinterService();
+      final LogPrinterService service = getLogPrinterService();
 
       expect(GetIt.instance.isRegistered<LogPrinterService>(), isTrue);
       expect(service.logPrinter, isA<LogSimplePrint>());
@@ -21,7 +21,7 @@ void main() {
     test('returns the already registered service', () {
       registerLogPrinter(const LogWithColorPrint(), config: const ConfigLog());
 
-      final service = getLogPrinterService();
+      final LogPrinterService service = getLogPrinterService();
 
       expect(service.logPrinter, isA<LogWithColorPrint>());
       expect(identical(service, GetIt.instance<LogPrinterService>()), isTrue);
@@ -38,7 +38,7 @@ void main() {
 
   group('registerLogPrinter', () {
     test('returns the persistence service of the registered instance', () {
-      final persistence = registerLogPrinter(
+      final LoggerPersistenceService persistence = registerLogPrinter(
         const LogSimplePrint(),
         config: const ConfigLog(enableLog: true),
       );
@@ -50,14 +50,14 @@ void main() {
       registerLogPrinter(const LogSimplePrint(), config: const ConfigLog());
       registerLogPrinter(const LogWithColorPrint(), config: const ConfigLog(enableLog: true));
 
-      final service = GetIt.instance<LogPrinterService>();
+      final LogPrinterService service = GetIt.instance<LogPrinterService>();
       expect(service.logPrinter, isA<LogWithColorPrint>());
       expect(service.configLog.enableLog, isTrue);
     });
 
     test('uses the provided cache repository', () async {
       final repository = LoggerCacheRepositoryImpl(maxLogEntries: 10);
-      final persistence = registerLogPrinter(
+      final LoggerPersistenceService persistence = registerLogPrinter(
         const LogSimplePrint(),
         config: const ConfigLog(enableLog: true),
         cacheRepository: repository,
@@ -65,7 +65,7 @@ void main() {
 
       await persistence.addLog(InfoLog('stored'));
 
-      final stored = await repository.getAllLogs();
+      final List<LoggerObjectBase> stored = await repository.getAllLogs();
       expect(stored.single.message, equals('stored'));
     });
   });
@@ -74,7 +74,7 @@ void main() {
     test('registers a color printer with the default config', () {
       registerLogPrinterColor();
 
-      final service = GetIt.instance<LogPrinterService>();
+      final LogPrinterService service = GetIt.instance<LogPrinterService>();
       expect(service.logPrinter, isA<LogWithColorPrint>());
       expect(service.configLog.enableLog, isFalse);
     });
@@ -82,7 +82,7 @@ void main() {
     test('honors a custom config', () {
       registerLogPrinterColor(config: const ConfigLog(enableLog: true, onlyClasses: {InfoLog}));
 
-      final config = GetIt.instance<LogPrinterService>().configLog;
+      final ConfigLog config = GetIt.instance<LogPrinterService>().configLog;
       expect(config.enableLog, isTrue);
       expect(config.onlyClasses, equals({InfoLog}));
     });
@@ -92,7 +92,7 @@ void main() {
     test('registers a simple printer with the default config', () {
       registerLogPrinterSimple();
 
-      final service = GetIt.instance<LogPrinterService>();
+      final LogPrinterService service = GetIt.instance<LogPrinterService>();
       expect(service.logPrinter, isA<LogSimplePrint>());
       expect(service.configLog.enableLog, isFalse);
     });

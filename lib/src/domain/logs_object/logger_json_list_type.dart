@@ -13,6 +13,32 @@ class LoggerJsonListType({
   /// Defaults to 100.
   final int valueMaxNumberOfEntries = _defaultMaxNumberOfEntries,
 }) {
+  /// Creates an instance from JSON data.
+  factory fromJson(Map<String, dynamic> json) {
+    final Object? typeJson = json[_typeKey];
+    if (typeJson != null && typeJson is String) {
+      final EnumLoggerType type = EnumLoggerTypeExtension.fromString(typeJson);
+      final int valueMaxNumberOfEntries =
+          json[_valueMaxNumberOfEntriesKey] as int? ?? _defaultMaxNumberOfEntries;
+      final loggerJsonList = LoggerJsonListType(
+        type: type,
+        valueMaxNumberOfEntries: valueMaxNumberOfEntries,
+      );
+      final List<dynamic> list = json[_loggerJsonListKey] as List? ?? [];
+      for (final element in list) {
+        if (element is Map<String, dynamic>) {
+          final LoggerObjectBase Function(Map<String, dynamic>)? constructor = _typeConstructors[type];
+          if (constructor != null) {
+            // JSON is stored newest first, so append to keep the same order.
+            loggerJsonList._appendOlderLogger(constructor(element));
+          }
+        }
+      }
+      return loggerJsonList;
+    }
+    throw LogException('Logger type not found in JSON: $json');
+  }
+
   static const int _defaultMaxNumberOfEntries = 100;
 
   /// Constructor map for type-name-based deserialization.
@@ -30,32 +56,6 @@ class LoggerJsonListType({
 
   /// Internal entries list.
   final List<LoggerObjectBase> _loggerEntries = [];
-
-  /// Creates an instance from JSON data.
-  factory LoggerJsonListType.fromJson(Map<String, dynamic> json) {
-    final typeJson = json[_typeKey];
-    if (typeJson != null && typeJson is String) {
-      final type = EnumLoggerTypeExtension.fromString(typeJson);
-      final valueMaxNumberOfEntries =
-          json[_valueMaxNumberOfEntriesKey] as int? ?? _defaultMaxNumberOfEntries;
-      final loggerJsonList = LoggerJsonListType(
-        type: type,
-        valueMaxNumberOfEntries: valueMaxNumberOfEntries,
-      );
-      final list = json[_loggerJsonListKey] as List? ?? [];
-      for (final element in list) {
-        if (element is Map<String, dynamic>) {
-          final constructor = _typeConstructors[type];
-          if (constructor != null) {
-            // JSON is stored newest first, so append to keep the same order.
-            loggerJsonList._appendOlderLogger(constructor(element));
-          }
-        }
-      }
-      return loggerJsonList;
-    }
-    throw LogException('Logger type not found in JSON: $json');
-  }
 
   /// Enum type of entries in this list.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -93,7 +93,7 @@ class LoggerJsonListType({
     var j = 0;
     while (_loggerEntries.length < valueMaxNumberOfEntries &&
         (i < current.length || j < loggers.length)) {
-      final takeCurrent =
+      final bool takeCurrent =
           j >= loggers.length ||
           (i < current.length && !current[i].logCreationDate.isBefore(loggers[j].logCreationDate));
       _loggerEntries.add(takeCurrent ? current[i++] : loggers[j++]);

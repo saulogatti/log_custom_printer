@@ -28,7 +28,7 @@ void main() {
         LoggerJsonListType(type: EnumLoggerType.debug),
       );
 
-      final expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'passwd.json');
+      final String expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'passwd.json');
 
       final file = File(expectedPath);
       expect(
@@ -64,7 +64,7 @@ void main() {
         LoggerJsonListType(type: EnumLoggerType.debug),
       );
 
-      final expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'bad_file.json');
+      final String expectedPath = path.join(tempDir.path, 'loggerApp', 'logs', 'bad_file.json');
 
       final file = File(expectedPath);
       expect(await file.exists(), isTrue);

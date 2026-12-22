@@ -13,7 +13,7 @@ void main() {
     });
 
     test('accepts enum names', () {
-      for (final type in EnumLoggerType.values) {
+      for (final EnumLoggerType type in EnumLoggerType.values) {
         expect(EnumLoggerTypeExtension.fromString(type.name), equals(type));
       }
     });
@@ -82,7 +82,7 @@ void main() {
       final list = LoggerJsonListType(type: EnumLoggerType.warning)
         ..addLogger(WarningLog('w', createdAt: DateTime(2024)));
 
-      final json = list.toJson();
+      final Map<String, dynamic> json = list.toJson();
 
       expect(json['type'], equals('warning'));
       final entries = json['loggerJson'] as List<dynamic>;

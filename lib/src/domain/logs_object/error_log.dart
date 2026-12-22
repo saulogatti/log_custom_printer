@@ -21,9 +21,10 @@ class ErrorLog(
   super.createdAt,
   super.typeClass,
   @ObjectConverter() final Object? object,
+  super.tag,
 }) extends LoggerObjectBase {
   /// Creates an instance from JSON.
-  factory ErrorLog.fromJson(Map<String, dynamic> json) => _$ErrorLogFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$ErrorLogFromJson(json);
 
   @override
   bool get alwaysPrint => true;
@@ -35,15 +36,15 @@ class ErrorLog(
 
   @override
   String getMessage({bool withColor = true}) {
-    final str = stackTrace.stackInMap(100);
-    final color = getColor();
-    final strMessage = super
+    final Map<String, dynamic> str = stackTrace.stackInMap(100);
+    final LoggerAnsiColor color = getColor();
+    final List<String> strMessage = super
         .getMessage(withColor: withColor)
         .split('\n')
         .map((e) => withColor ? color.call(e) : e)
         .toList();
 
-    for (final entry in str.entries) {
+    for (final MapEntry<String, dynamic> entry in str.entries) {
       if (withColor) {
         strMessage.add(color.call('${entry.key} = ${entry.value}'));
       } else {

@@ -10,7 +10,7 @@ import 'package:log_custom_printer/log_custom_printer.dart';
 ///
 /// {@category Core}
 LogPrinterService getLogPrinterService() {
-  final getIt = GetIt.instance;
+  final GetIt getIt = GetIt.instance;
   if (!getIt.isRegistered<LogPrinterService>()) {
     registerLogPrinter(const LogSimplePrint(), config: const ConfigLog(enableLog: true));
   }

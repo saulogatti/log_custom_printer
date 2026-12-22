@@ -17,7 +17,7 @@ class const LogSortEngine() {
   /// Returns a sorted copy based on [query].
   List<LoggerObjectBase> apply(List<LoggerObjectBase> logs, LogQuery query) {
     if (query.sortField == null) return logs;
-    final sortField = query.sortField!;
+    final LogSortField sortField = query.sortField!;
     final sorted = List<LoggerObjectBase>.from(logs);
     sorted.sort((a, b) {
       final int primary;
@@ -25,9 +25,9 @@ class const LogSortEngine() {
         case LogSortField.date:
           primary = a.logCreationDate.compareTo(b.logCreationDate);
         case LogSortField.type:
-          final aSeverity = _severityIndex[a.enumLoggerType] ?? 0;
-          final bSeverity = _severityIndex[b.enumLoggerType] ?? 0;
-          final typeCmp = aSeverity.compareTo(bSeverity);
+          final int aSeverity = _severityIndex[a.enumLoggerType] ?? 0;
+          final int bSeverity = _severityIndex[b.enumLoggerType] ?? 0;
+          final int typeCmp = aSeverity.compareTo(bSeverity);
           primary = typeCmp != 0 ? typeCmp : a.logCreationDate.compareTo(b.logCreationDate);
       }
 

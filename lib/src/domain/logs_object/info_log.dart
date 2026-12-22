@@ -8,9 +8,9 @@ part 'info_log.g.dart';
 ///
 /// {@category Log Types}
 @JsonSerializable()
-class InfoLog(super.message, {super.createdAt, super.typeClass}) extends LoggerObjectBase {
+class InfoLog(super.message, {super.createdAt, super.typeClass, super.tag}) extends LoggerObjectBase {
   /// Creates an instance from JSON.
-  factory InfoLog.fromJson(Map<String, dynamic> json) => _$InfoLogFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$InfoLogFromJson(json);
 
   @override
   LoggerAnsiColor getColor() {

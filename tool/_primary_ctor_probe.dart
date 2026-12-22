@@ -1,13 +1,13 @@
 class Base(final String message, {DateTime? createdAt, Type? typeClass, String? tag}) {
+  this : assert(message.isNotEmpty, 'Message cannot be empty or whitespace only') {
+    className = typeClass?.toString() ?? runtimeType.toString();
+  }
+
   late String className;
 
   final String tag = tag ?? typeClass?.toString() ?? '';
 
   DateTime logCreationDate = createdAt ?? DateTime.now();
-
-  this : assert(message.isNotEmpty, 'Message cannot be empty or whitespace only') {
-    className = typeClass?.toString() ?? runtimeType.toString();
-  }
 }
 
 class Child(super.message, {super.createdAt, super.typeClass}) extends Base {
@@ -15,10 +15,10 @@ class Child(super.message, {super.createdAt, super.typeClass}) extends Base {
 }
 
 class DeprecatedCtor {
-  final String type;
-
   @Deprecated('Use other')
   new({required this.type});
+
+  final String type;
 }
 
 class Err(super.message, final StackTrace stackTrace, {super.createdAt}) extends Base;

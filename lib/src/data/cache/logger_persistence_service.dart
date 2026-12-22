@@ -56,7 +56,7 @@ final class LoggerPersistenceService({
 
   /// Returns all stored logs.
   Future<List<LoggerObjectBase>> getAllLogs() async {
-    final logs = await loggerPersistenceService.getAllLogs();
+    final List<LoggerObjectBase> logs = await loggerPersistenceService.getAllLogs();
     return logs;
   }
 
@@ -67,14 +67,14 @@ final class LoggerPersistenceService({
 
   /// Returns logs filtered by [type].
   Future<List<LoggerObjectBase>> getLogsByType(EnumLoggerType type) async {
-    final logs = await loggerPersistenceService.getLogsByType(type);
+    final List<LoggerObjectBase> logs = await loggerPersistenceService.getLogsByType(type);
     return logs;
   }
 
   /// Applies query pipeline: get all -> filter -> sort.
   Future<List<LoggerObjectBase>> queryLogs(LogQuery query) async {
-    final allLogs = await getAllLogs();
-    final filtered = _filterEngine.apply(allLogs, query);
+    final List<LoggerObjectBase> allLogs = await getAllLogs();
+    final List<LoggerObjectBase> filtered = _filterEngine.apply(allLogs, query);
     return _sortEngine.apply(filtered, query);
   }
 
@@ -83,7 +83,7 @@ final class LoggerPersistenceService({
     required DateTime start,
     required DateTime end,
   }) async {
-    final allLogs = await loggerPersistenceService.getAllLogs();
+    final List<LoggerObjectBase> allLogs = await loggerPersistenceService.getAllLogs();
     return allLogs
         .where((log) => !log.logCreationDate.isBefore(start) && log.logCreationDate.isBefore(end))
         .toList();
@@ -91,7 +91,7 @@ final class LoggerPersistenceService({
 
   /// Searches logs by source runtime type.
   Future<List<LoggerObjectBase>> searchLogByRuntimeType(String runtimeType) async {
-    final allLogs = await loggerPersistenceService.getAllLogs();
+    final List<LoggerObjectBase> allLogs = await loggerPersistenceService.getAllLogs();
     return allLogs.where((log) => log.className == runtimeType).toList();
   }
 
@@ -99,7 +99,7 @@ final class LoggerPersistenceService({
   /// [tag] is the tag to search for.
   /// Returns a list of logs that match the tag.
   Future<List<LoggerObjectBase>> searchLogByTag(String tag) async {
-    final allLogs = await loggerPersistenceService.getAllLogs();
+    final List<LoggerObjectBase> allLogs = await loggerPersistenceService.getAllLogs();
     final tagRegex = RegExp(r'\b' + RegExp.escape(tag) + r'\b');
     return allLogs.where((log) => tagRegex.hasMatch(log.tag)).toList();
   }

@@ -22,8 +22,8 @@ void main() {
       await repository.addLog(DebugLog('d2'));
       await repository.addLog(ErrorLog('e1', StackTrace.empty));
 
-      final debugLogs = await repository.getLogsByType(EnumLoggerType.debug);
-      final errorLogs = await repository.getLogsByType(EnumLoggerType.error);
+      final List<LoggerObjectBase> debugLogs = await repository.getLogsByType(EnumLoggerType.debug);
+      final List<LoggerObjectBase> errorLogs = await repository.getLogsByType(EnumLoggerType.error);
 
       expect(debugLogs.map((log) => log.message), equals(['d2', 'd1']));
       expect(errorLogs.single, isA<ErrorLog>());
@@ -33,7 +33,7 @@ void main() {
     test('returns a copy that callers cannot use to mutate the cache', () async {
       await repository.addLog(InfoLog('info'));
 
-      final logs = await repository.getLogsByType(EnumLoggerType.info);
+      final List<LoggerObjectBase> logs = await repository.getLogsByType(EnumLoggerType.info);
       logs.clear();
 
       expect(await repository.getLogsByType(EnumLoggerType.info), hasLength(1));
@@ -70,7 +70,7 @@ void main() {
       }
       await limited.addLog(DebugLog('debug'));
 
-      final infos = await limited.getLogsByType(EnumLoggerType.info);
+      final List<LoggerObjectBase> infos = await limited.getLogsByType(EnumLoggerType.info);
       expect(infos.map((log) => log.message), equals(['info-4', 'info-3', 'info-2']));
       expect(await limited.getLogsByType(EnumLoggerType.debug), hasLength(1));
     });
@@ -120,10 +120,10 @@ void main() {
 
       final second = LoggerCacheRepositoryImpl(maxLogEntries: 100, directoryToSave: tempDir.path);
 
-      final warnings = await second.getLogsByType(EnumLoggerType.warning);
+      final List<LoggerObjectBase> warnings = await second.getLogsByType(EnumLoggerType.warning);
       expect(warnings.map((log) => log.message), equals(['w2', 'w1']));
       expect(warnings.first.logCreationDate, equals(DateTime(2024, 1, 2)));
-      final errors = await second.getLogsByType(EnumLoggerType.error);
+      final List<LoggerObjectBase> errors = await second.getLogsByType(EnumLoggerType.error);
       expect((errors.single as ErrorLog).stackTrace.toString(), contains('main'));
     });
 

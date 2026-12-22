@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:log_custom_printer/src/data/cache/logger_cache.dart';
 import 'package:log_custom_printer/src/data/file_utils/file_manager_type.dart';
@@ -26,10 +27,10 @@ void main() {
       const message = 'Log with emoji 🚀 and accents áéíóú';
       final logs = [DebugLog(message)];
 
-      final (data, _) = await loggerCache.exportLogs(logs, ExportFormat.json);
+      final (List<int>? data, _) = await loggerCache.exportLogs(logs, ExportFormat.json);
 
       expect(data, isNotNull);
-      final decodedString = utf8.decode(data!);
+      final String decodedString = utf8.decode(data!);
       expect(decodedString, contains(message));
     });
 
@@ -41,10 +42,10 @@ void main() {
       await fileManager.writeFile(filePath, content);
 
       // Verify file content manually first to be sure it's UTF-8
-      final bytes = await File(filePath).readAsBytes();
+      final Uint8List bytes = await File(filePath).readAsBytes();
       expect(utf8.decode(bytes), content);
 
-      final readContent = await fileManager.readFile(filePath);
+      final String readContent = await fileManager.readFile(filePath);
       expect(readContent, content);
     });
   });

@@ -66,7 +66,7 @@ void main() {
     test('writes indented JSON that round-trips', () async {
       await cache.writeLogToFile('info', listOf(EnumLoggerType.info, [InfoLog('hello')]));
 
-      final content = await File(path.join(logsDir(), 'info.json')).readAsString();
+      final String content = await File(path.join(logsDir(), 'info.json')).readAsString();
       expect(content, contains('\n  "type": "info"'));
       final decoded = jsonDecode(content) as Map<String, dynamic>;
       final list = LoggerJsonListType.fromJson(decoded);
@@ -78,7 +78,7 @@ void main() {
       await cache.writeLogToFile('info', listOf(EnumLoggerType.info, [InfoLog('one')]));
       await cache.writeLogToFile('info', listOf(EnumLoggerType.info, [InfoLog('two')]));
 
-      final all = await cache.readAllLogs();
+      final Map<EnumLoggerType, LoggerJsonListType?>? all = await cache.readAllLogs();
       expect(all![EnumLoggerType.info]!.loggerEntries.single.message, equals('two'));
     });
   });
@@ -95,7 +95,7 @@ void main() {
         listOf(EnumLoggerType.error, [ErrorLog('e', StackTrace.empty)]),
       );
 
-      final all = await cache.readAllLogs();
+      final Map<EnumLoggerType, LoggerJsonListType?>? all = await cache.readAllLogs();
 
       expect(all!.keys, unorderedEquals([EnumLoggerType.debug, EnumLoggerType.error]));
       expect(all[EnumLoggerType.error]!.loggerEntries.single, isA<ErrorLog>());
@@ -105,7 +105,7 @@ void main() {
       await cache.writeLogToFile('info_a', listOf(EnumLoggerType.info, [InfoLog('a')]));
       await cache.writeLogToFile('info_b', listOf(EnumLoggerType.info, [InfoLog('b')]));
 
-      final all = await cache.readAllLogs();
+      final Map<EnumLoggerType, LoggerJsonListType?>? all = await cache.readAllLogs();
 
       expect(all, hasLength(1));
       expect(
@@ -130,7 +130,7 @@ void main() {
         ]),
       );
 
-      final all = await cache.readAllLogs();
+      final Map<EnumLoggerType, LoggerJsonListType?>? all = await cache.readAllLogs();
 
       expect(
         all![EnumLoggerType.info]!.loggerEntries.map((log) => log.message),
@@ -150,7 +150,7 @@ void main() {
       final corrupted = File(path.join(logsDir(), 'broken.json'));
       await corrupted.writeAsString('{ this is not json');
 
-      final all = await cache.readAllLogs();
+      final Map<EnumLoggerType, LoggerJsonListType?>? all = await cache.readAllLogs();
 
       expect(all!.keys, equals([EnumLoggerType.debug]));
       expect(await corrupted.exists(), isFalse);
@@ -203,9 +203,9 @@ void main() {
 
   group('LoggerCache.exportLogs', () {
     test('returns JSON bytes and writes share.json', () async {
-      final logs = [InfoLog('one'), WarningLog('two')];
+      final List<LoggerObjectBase> logs = [InfoLog('one'), WarningLog('two')];
 
-      final (bytes, filePath) = await cache.exportLogs(logs, ExportFormat.json);
+      final (List<int>? bytes, String? filePath) = await cache.exportLogs(logs, ExportFormat.json);
 
       expect(filePath, equals(path.join(logsDir(), 'share.json')));
       expect(await File(filePath!).exists(), isTrue);

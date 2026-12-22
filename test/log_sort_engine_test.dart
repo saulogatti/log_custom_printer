@@ -20,13 +20,13 @@ void main() {
 
   group('LogSortEngine.apply', () {
     test('returns the same list when no sort field is set', () {
-      final result = engine.apply(logs, const LogQuery(sortDirection: SortDirection.asc));
+      final List<LoggerObjectBase> result = engine.apply(logs, const LogQuery(sortDirection: SortDirection.asc));
 
       expect(identical(result, logs), isTrue);
     });
 
     test('sorts by date ascending', () {
-      final result = engine.apply(
+      final List<LoggerObjectBase> result = engine.apply(
         logs,
         const LogQuery(sortField: LogSortField.date, sortDirection: SortDirection.asc),
       );
@@ -38,7 +38,7 @@ void main() {
     });
 
     test('sorts by date descending', () {
-      final result = engine.apply(
+      final List<LoggerObjectBase> result = engine.apply(
         logs,
         const LogQuery(sortField: LogSortField.date, sortDirection: SortDirection.desc),
       );
@@ -50,14 +50,14 @@ void main() {
     });
 
     test('defaults to descending when no direction is set', () {
-      final result = engine.apply(logs, const LogQuery(sortField: LogSortField.date));
+      final List<LoggerObjectBase> result = engine.apply(logs, const LogQuery(sortField: LogSortField.date));
 
       expect(messages(result).first, equals('debug-late'));
       expect(messages(result).last, equals('debug-early'));
     });
 
     test('sorts by severity ascending and breaks ties by date', () {
-      final result = engine.apply(
+      final List<LoggerObjectBase> result = engine.apply(
         logs,
         const LogQuery(sortField: LogSortField.type, sortDirection: SortDirection.asc),
       );
@@ -69,7 +69,7 @@ void main() {
     });
 
     test('sorts by severity descending and reverses the date tie-break', () {
-      final result = engine.apply(
+      final List<LoggerObjectBase> result = engine.apply(
         logs,
         const LogQuery(sortField: LogSortField.type, sortDirection: SortDirection.desc),
       );
@@ -92,7 +92,7 @@ void main() {
     });
 
     test('handles an empty list', () {
-      final result = engine.apply(
+      final List<LoggerObjectBase> result = engine.apply(
         [],
         const LogQuery(sortField: LogSortField.type, sortDirection: SortDirection.asc),
       );

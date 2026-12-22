@@ -9,11 +9,11 @@ import 'dart:io';
 ///
 /// {@category Utilities}
 class FileManager implements IFileManagerType {
-  /// Path-based lock chain for concurrent operations.
-  final Map<String, Future<void>> _pathLocks = {};
-
   /// Creates a file manager.
   new();
+
+  /// Path-based lock chain for concurrent operations.
+  final Map<String, Future<void>> _pathLocks = {};
 
   @override
   Future<bool> createDirectory(String path) {
@@ -61,7 +61,7 @@ class FileManager implements IFileManagerType {
       _extensionIncludePath(path);
       final file = File(path);
       if (await file.exists()) {
-        final res = await file.readAsString();
+        final String res = await file.readAsString();
         return res;
       }
       throw Exception('File not found: $path');
@@ -91,10 +91,10 @@ class FileManager implements IFileManagerType {
 
   /// Runs [operation] serialized for [path].
   Future<T> _runWithPathLock<T>(String path, Future<T> Function() operation) async {
-    final key = path.trim();
-    final previous = _pathLocks[key] ?? Future<void>.value();
+    final String key = path.trim();
+    final Future<void> previous = _pathLocks[key] ?? Future<void>.value();
     final completer = Completer<void>();
-    final current = previous.then((_) => completer.future);
+    final Future<void> current = previous.then((_) => completer.future);
     _pathLocks[key] = current;
 
     await previous;

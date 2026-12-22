@@ -14,8 +14,8 @@ class const LogSimplePrint() extends LogPrinterBase {
   /// Prints the log as `[ClassName] <timestamp> <message>`.
   @override
   void printLog(LoggerObjectBase log) {
-    final className = log.className;
-    final message = log.getMessage(withColor: false);
+    final String className = log.className;
+    final String message = log.getMessage(withColor: false);
 
     // ignore: avoid_print
     print('[$className] $message');

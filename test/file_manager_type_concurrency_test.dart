@@ -21,15 +21,15 @@ void main() {
       final fileManager = FileManager();
       final filePath = '${tempDir.path}${Platform.pathSeparator}events.log';
 
-      final writes = List.generate(
+      final List<Future<bool>> writes = List.generate(
         200,
         (index) => fileManager.writeFile(filePath, 'entry-$index\n', FileMode.append),
       );
 
       await Future.wait(writes);
 
-      final content = await fileManager.readFile(filePath);
-      final lines = content.split('\n').where((line) => line.trim().isNotEmpty).toList();
+      final String content = await fileManager.readFile(filePath);
+      final List<String> lines = content.split('\n').where((line) => line.trim().isNotEmpty).toList();
 
       expect(lines.length, equals(200));
       expect(lines.toSet().length, equals(200));

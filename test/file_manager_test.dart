@@ -21,7 +21,7 @@ void main() {
 
   group('FileManager directories', () {
     test('createDirectory creates nested directories and reports creation', () async {
-      final dirPath = path.join(tempDir.path, 'a', 'b', 'c');
+      final String dirPath = path.join(tempDir.path, 'a', 'b', 'c');
 
       expect(await fileManager.createDirectory(dirPath), isTrue);
       expect(await Directory(dirPath).exists(), isTrue);
@@ -32,7 +32,7 @@ void main() {
     });
 
     test('deleteDirectory removes a directory with content', () async {
-      final dirPath = path.join(tempDir.path, 'logs');
+      final String dirPath = path.join(tempDir.path, 'logs');
       await File(path.join(dirPath, 'file.json')).create(recursive: true);
 
       expect(await fileManager.deleteDirectory(dirPath), isTrue);
@@ -46,14 +46,14 @@ void main() {
 
   group('FileManager files', () {
     test('writeFile creates parent directories', () async {
-      final filePath = path.join(tempDir.path, 'nested', 'dir', 'log.json');
+      final String filePath = path.join(tempDir.path, 'nested', 'dir', 'log.json');
 
       expect(await fileManager.writeFile(filePath, '{}'), isTrue);
       expect(await File(filePath).readAsString(), equals('{}'));
     });
 
     test('writeFile overwrites by default', () async {
-      final filePath = path.join(tempDir.path, 'log.json');
+      final String filePath = path.join(tempDir.path, 'log.json');
 
       await fileManager.writeFile(filePath, 'first content');
       await fileManager.writeFile(filePath, 'second');
@@ -62,7 +62,7 @@ void main() {
     });
 
     test('writeFile appends with FileMode.append', () async {
-      final filePath = path.join(tempDir.path, 'log.txt');
+      final String filePath = path.join(tempDir.path, 'log.txt');
 
       await fileManager.writeFile(filePath, 'a');
       await fileManager.writeFile(filePath, 'b', FileMode.append);
@@ -78,7 +78,7 @@ void main() {
     });
 
     test('deleteFile removes an existing file', () async {
-      final filePath = path.join(tempDir.path, 'log.json');
+      final String filePath = path.join(tempDir.path, 'log.json');
       await fileManager.writeFile(filePath, '{}');
 
       expect(await fileManager.deleteFile(filePath), isTrue);
@@ -96,7 +96,7 @@ void main() {
     });
 
     test('keeps working on a path after a failed operation', () async {
-      final filePath = path.join(tempDir.path, 'later.json');
+      final String filePath = path.join(tempDir.path, 'later.json');
 
       await expectLater(fileManager.readFile(filePath), throwsA(isA<Exception>()));
       await fileManager.writeFile(filePath, 'recovered');
@@ -105,10 +105,10 @@ void main() {
     });
 
     test('orders a write followed by a read on the same path', () async {
-      final filePath = path.join(tempDir.path, 'ordered.json');
+      final String filePath = path.join(tempDir.path, 'ordered.json');
 
-      final write = fileManager.writeFile(filePath, 'value');
-      final read = fileManager.readFile(filePath);
+      final Future<bool> write = fileManager.writeFile(filePath, 'value');
+      final Future<String> read = fileManager.readFile(filePath);
 
       expect(await write, isTrue);
       expect(await read, equals('value'));

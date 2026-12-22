@@ -1,3 +1,4 @@
+import 'package:log_custom_printer/src/domain/log_helpers/enum_logger_type.dart';
 import 'package:log_custom_printer/src/domain/log_helpers/logger_enum.dart';
 import 'package:log_custom_printer/src/domain/logs_object/logger_object.dart';
 import 'package:log_custom_printer/src/domain/query/log_query.dart';
@@ -8,9 +9,9 @@ import 'package:log_custom_printer/src/domain/query/log_query.dart';
 class const LogFilterEngine() {
   /// Returns logs matching [query] criteria.
   List<LoggerObjectBase> apply(List<LoggerObjectBase> logs, LogQuery query) {
-    final filterTypes = query.types != null && query.types!.isNotEmpty ? query.types : null;
-    final start = query.start;
-    final end = query.end;
+    final Set<EnumLoggerType>? filterTypes = query.types != null && query.types!.isNotEmpty ? query.types : null;
+    final DateTime? start = query.start;
+    final DateTime? end = query.end;
 
     if (filterTypes == null && start == null && end == null) return logs;
     assert(

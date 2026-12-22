@@ -24,13 +24,13 @@ void main() {
 
     test('getColor returns green ANSI color', () {
       final log = WarningLog('Test message');
-      final color = log.getColor();
+      final LoggerAnsiColor color = log.getColor();
       expect(color.enumAnsiColors, equals(EnumAnsiColors.green));
     });
 
     test('toJson and fromJson are consistent', () {
       final log = WarningLog('Test message', typeClass: String);
-      final json = log.toJson();
+      final Map<String, dynamic> json = log.toJson();
 
       expect(json['message'], equals('Test message'));
       expect(json['className'], equals('String'));
@@ -45,11 +45,11 @@ void main() {
     test('getMessage formats correctly with and without color', () {
       final log = WarningLog('Test message');
 
-      final messageNoColor = log.getMessage(withColor: false);
+      final String messageNoColor = log.getMessage(withColor: false);
 
       expect(messageNoColor, contains('Test message'));
 
-      final messageWithColor = log.getMessage();
+      final String messageWithColor = log.getMessage();
       expect(messageWithColor, startsWith('\x1B[32m')); // Green FG
       expect(messageWithColor, endsWith('\x1B[0m')); // Reset
     });
@@ -57,10 +57,10 @@ void main() {
     test('getStartLog formats correctly with and without color', () {
       final log = WarningLog('Test message', typeClass: String);
 
-      final startNoColor = log.getStartLog(withColor: false);
+      final String startNoColor = log.getStartLog(withColor: false);
       expect(startNoColor, equals('WARNINGLOG - STRING'));
 
-      final startWithColor = log.getStartLog();
+      final String startWithColor = log.getStartLog();
       expect(startWithColor, startsWith('\x1B[32m'));
       expect(startWithColor, contains('WARNINGLOG - STRING'));
       expect(startWithColor, endsWith('\x1B[0m'));

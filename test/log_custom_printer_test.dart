@@ -11,7 +11,7 @@ void main() {
     test('registra impressora colorida e processa log', () {
       DebugLog('logDebug', typeClass: _TestClass).sendLog();
 
-      final printer = GetIt.instance<LogPrinterService>().logPrinter;
+      final LogPrinterBase printer = GetIt.instance<LogPrinterService>().logPrinter;
       expect(printer, isA<LogWithColorPrint>());
     });
   });

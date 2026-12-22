@@ -11,7 +11,7 @@ part 'logger_object.g.dart';
 ///
 /// {@category Core}
 sealed class LoggerObject {
-  const LoggerObject();
+  const new();
 }
 
 /// Base contract for log objects that can be printed and serialized.
@@ -29,6 +29,16 @@ class LoggerObjectBase(
   Type? typeClass,
   String? tag,
 }) extends LoggerObject {
+  this
+    : assert(
+        message.isNotEmpty && message.trim().isNotEmpty,
+        'Message cannot be empty or whitespace only',
+      ) {
+    className = typeClass?.toString() ?? runtimeType.toString();
+  }
+
+  factory fromJson(Map<String, dynamic> json) => _$LoggerObjectBaseFromJson(json);
+
   /// Class/source that emitted the log.
   late String className;
 
@@ -41,16 +51,6 @@ class LoggerObjectBase(
   DateTime logCreationDate = createdAt ?? DateTime.now();
 
   int? _idLog;
-
-  this
-    : assert(
-        message.isNotEmpty && message.trim().isNotEmpty,
-        'Message cannot be empty or whitespace only',
-      ) {
-    className = typeClass?.toString() ?? runtimeType.toString();
-  }
-
-  factory LoggerObjectBase.fromJson(Map<String, dynamic> json) => _$LoggerObjectBaseFromJson(json);
 
   /// When `true`, this log is processed even if [ConfigLog.enableLog] is `false`.
   bool get alwaysPrint => false;
@@ -73,7 +73,7 @@ class LoggerObjectBase(
   /// Returns formatted message with optional ANSI color.
   String getMessage({bool withColor = true}) {
     final messageFormated = '${logCreationDate.logFullDateTime} $message';
-    final formattedLine = withColor ? getColor().call(messageFormated) : messageFormated;
+    final String formattedLine = withColor ? getColor().call(messageFormated) : messageFormated;
 
     return formattedLine;
   }
@@ -89,7 +89,7 @@ class LoggerObjectBase(
   /// Sends the log using the configured service from [getLogPrinterService].
   @mustCallSuper
   void sendLog() {
-    final logPrinterService = getLogPrinterService();
+    final LogPrinterService logPrinterService = getLogPrinterService();
 
     logPrinterService.executePrint(this);
   }

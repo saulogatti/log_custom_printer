@@ -30,7 +30,7 @@ void main() {
       await cache.writeLogToFile('debug', list);
 
       // 2. Read all logs
-      final allLogs = await cache.readAllLogs();
+      final Map<EnumLoggerType, LoggerJsonListType?>? allLogs = await cache.readAllLogs();
 
       // 3. Verify
       expect(allLogs, isNotNull);

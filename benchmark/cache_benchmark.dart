@@ -8,7 +8,7 @@ import 'package:log_custom_printer/src/domain/logs_object/debug_log.dart';
 import 'package:log_custom_printer/src/domain/logs_object/logger_json_list_type.dart';
 
 void main() async {
-  final tempDir = await Directory.systemTemp.createTemp('logger_cache_benchmark');
+  final Directory tempDir = await Directory.systemTemp.createTemp('logger_cache_benchmark');
   final cache = LoggerCache(tempDir.path);
   await cache.futureInitialization.future;
 
