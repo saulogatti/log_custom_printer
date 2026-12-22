@@ -71,42 +71,42 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
 
   /// Reads all log files and groups them by type.
   Future<Map<EnumLoggerType, LoggerJsonListType?>?> readAllLogs() async {
-    try {
-      await futureInitialization.future;
-      final directory = Directory(_directoryPath);
-      if (await directory.exists()) {
-        final List<File> files = await directory
-            .list()
-            .where((entity) => entity is File)
-            .cast<File>()
-            .toList();
-        final allLogs = <EnumLoggerType, LoggerJsonListType?>{};
-        for (final file in files) {
-          if (file.path.endsWith(_extension)) {
-            try {
-              final String data = await _fileManagerType.readFile(file.path);
-              final Object? mapJ = jsonDecode(data);
-              if (mapJ is Map) {
-                final loggerList = LoggerJsonListType.fromJson(Map.from(mapJ));
-                final EnumLoggerType typeLog = loggerList.type;
-                final haveList = allLogs[typeLog] != null;
-                if (haveList) {
-                  allLogs[typeLog]!.mergeLoggerList(loggerList.loggerEntries);
-                } else {
-                  allLogs[typeLog] = loggerList;
-                }
+    await futureInitialization.future;
+    final directory = Directory(_directoryPath);
+    if (await directory.exists()) {
+      final List<File> files = await directory
+          .list()
+          .where((entity) => entity is File)
+          .cast<File>()
+          .toList();
+      final allLogs = <EnumLoggerType, LoggerJsonListType?>{};
+      for (final file in files) {
+        if (file.path.endsWith(_extension)) {
+          try {
+            final String data = await _fileManagerType.readFile(file.path);
+            final Object? mapJ = jsonDecode(data);
+            if (mapJ is Map) {
+              final loggerList = LoggerJsonListType.fromJson(Map.from(mapJ));
+              final EnumLoggerType typeLog = loggerList.type;
+              final haveList = allLogs[typeLog] != null;
+              if (haveList) {
+                allLogs[typeLog]!.mergeLoggerList(loggerList.loggerEntries);
+              } else {
+                allLogs[typeLog] = loggerList;
               }
-            } catch (e, stack) {
-              dev.log('Failed to read log file: $e', stackTrace: stack);
-              await file.delete(recursive: true);
             }
+          } on Exception catch (e, stack) {
+            if (onError != null) {
+              onError?.call(e, stack);
+            }
+            dev.log('Failed to read log file: $e', stackTrace: stack);
+            await file.delete(recursive: true);
           }
         }
-        return allLogs;
       }
-    } on Exception catch (e, stack) {
-      dev.log('Failed to read log files: $e', stackTrace: stack);
+      return allLogs;
     }
+
     return null;
   }
 

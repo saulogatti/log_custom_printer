@@ -154,7 +154,7 @@ void main() {
     test('log types serialize only message, class and date', () {
       final Map<String, dynamic> json = WarningLog('m', createdAt: fixedDate).toJson();
 
-      expect(json.keys, unorderedEquals(['message', 'className', 'logCreationDate']));
+      expect(json.keys, unorderedEquals(['message', 'className', 'tagLog', 'logCreationDate']));
       expect(json['logCreationDate'], equals(fixedDate.toIso8601String()));
     });
   });
@@ -176,7 +176,11 @@ void main() {
     );
 
     test('appends the filtered stack frames without color', () {
-      final String message = ErrorLog('failure', stack, createdAt: fixedDate).getMessage(withColor: false);
+      final String message = ErrorLog(
+        'failure',
+        stack,
+        createdAt: fixedDate,
+      ).getMessage(withColor: false);
 
       expect(message, startsWith('03/02/2024 04:05:06.007 failure'));
       expect(message, contains('#0 = Service.run (package:app/service.dart:10:5)'));

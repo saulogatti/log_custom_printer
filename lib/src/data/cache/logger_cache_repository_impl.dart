@@ -92,15 +92,18 @@ final class LoggerCacheRepositoryImpl({
   @override
   Future<LoggerObjectBase?> getLogById(int id) async {
     await _futureInitialization;
-    try {
-      for (final LoggerJsonListType? loggerList in _loggerJsonList.values) {
-        final LoggerObjectBase? logger = loggerList?.loggerEntries.firstWhere((logger) => logger.idLog == id);
-        if (logger != null) {
-          return logger;
-        }
+
+    LoggerObjectBase? logger;
+    for (final LoggerJsonListType? loggerList in _loggerJsonList.values) {
+      final int? index = loggerList?.loggerEntries.indexWhere(
+        (LoggerObjectBase logger) => logger.idLog == id,
+      );
+      if (index != null && index >= 0) {
+        logger = loggerList!.loggerEntries[index];
+        break;
       }
-    } on Exception catch (_) {}
-    return null;
+    }
+    return logger;
   }
 
   /// Returns logs only for [type].

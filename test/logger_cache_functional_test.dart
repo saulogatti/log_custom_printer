@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:log_custom_printer/src/data/cache/logger_cache.dart';
 import 'package:log_custom_printer/src/domain/log_helpers/enum_logger_type.dart';
+import 'package:log_custom_printer/src/domain/log_helpers/log_exception.dart';
 import 'package:log_custom_printer/src/domain/logs_object/debug_log.dart';
 import 'package:log_custom_printer/src/domain/logs_object/logger_json_list_type.dart';
 import 'package:test/test.dart';
@@ -11,7 +12,7 @@ void main() {
   late LoggerCache cache;
 
   setUpAll(() async {
-    tempDir = Directory('${Directory.current.path}/logger_cache_test2');
+    tempDir = Directory('${Directory.current.path}/$directoryName/logger_cache_test2');
     if (!await tempDir.exists()) {
       await tempDir.create(recursive: true);
     }
@@ -49,5 +50,37 @@ void main() {
       final expectedFile = File(cache.getPathFileForTest('debug'));
       expect(await expectedFile.exists(), isTrue);
     });
+    test('readAllLogs should return empty map if the directory does not exist', () async {
+      final path = '${Directory.current.path}/$directoryName/logger_cache_test_never_exists';
+      final cache = LoggerCache(path);
+      await cache.futureInitialization.future;
+      final Map<EnumLoggerType, LoggerJsonListType?>? allLogs = await cache.readAllLogs();
+      expect(allLogs, isEmpty);
+      await Directory(path).delete(recursive: true);
+    });
+    test('readAllLogs should delete file if cannot read it', () async {
+      final path = '${Directory.current.path}/$directoryName/logger_cache_test_cannot_read';
+      final cache = LoggerCache(path);
+      await cache.futureInitialization.future;
+      final file = File(cache.getPathFileForTest('debug'));
+      await file.writeAsString('invalid json');
+      await cache.readAllLogs();
+      expect(await file.exists(), isFalse);
+      await Directory(path).delete(recursive: true);
+    });
+    test('type in json was not found should throw an exception', () async {
+      final path = '${Directory.current.path}/$directoryName/logger_cache_test_type_not_found';
+      final cache = LoggerCache(path);
+      await cache.futureInitialization.future;
+      final file = File(cache.getPathFileForTest('debug'));
+      await file.writeAsString('{"type": "invalid"}');
+      cache.onError = (error, stackTrace) {
+        expect(error, isA<LoggerTypeNotFoundException>());
+      };
+      await cache.readAllLogs();
+      await Directory(path).delete(recursive: true);
+    });
   });
 }
+
+String directoryName = 'logger_directory_test';

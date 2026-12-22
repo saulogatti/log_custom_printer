@@ -19,7 +19,10 @@ void main() {
     });
 
     test('throws for unknown names', () {
-      expect(() => EnumLoggerTypeExtension.fromString('Verbose'), throwsArgumentError);
+      expect(
+        () => EnumLoggerTypeExtension.fromString('Verbose'),
+        throwsA(isA<LoggerTypeNotFoundException>()),
+      );
     });
   });
 
