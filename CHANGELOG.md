@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Changed code syntax to the new version of Dart.
+
 ## 3.5.0
 
 - Feature: added `getLogPrinterService` to get the registered `LogPrinterService` from `get_it`.

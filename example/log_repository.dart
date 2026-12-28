@@ -1,4 +1,4 @@
-// ignore_for_file: document_ignores
+// ignore_for_file: avoid_print, document_ignores
 
 import 'package:log_custom_printer/log_custom_printer.dart';
 
