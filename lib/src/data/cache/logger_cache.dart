@@ -16,6 +16,11 @@ import 'package:path/path.dart' as path;
 ///
 /// {@category Utilities}
 final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
+  this {
+    _future = Completer<void>();
+    unawaited(_init(directory));
+  }
+
   /// Path to logs directory.
   String _directoryPath = 'logger';
 
@@ -28,11 +33,6 @@ final class LoggerCache(String directory, {IFileManagerType? fileManagerType}) {
   void Function(Object error, StackTrace stackTrace)? onError;
 
   final String _extension = '.json';
-
-  this {
-    _future = Completer<void>();
-    unawaited(_init(directory));
-  }
 
   /// Completes when cache directory initialization finishes.
   Completer<void> get futureInitialization => _future;
