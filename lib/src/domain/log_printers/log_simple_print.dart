@@ -1,7 +1,6 @@
 // ignore_for_file: document_ignores
 
-import 'package:log_custom_printer/src/domain/logs_object/logger_object.dart';
-import 'package:log_custom_printer/src/log_custom_printer_base.dart';
+import 'package:log_custom_printer/log_custom_printer.dart';
 
 export 'package:log_custom_printer/src/log_custom_printer_base.dart';
 
