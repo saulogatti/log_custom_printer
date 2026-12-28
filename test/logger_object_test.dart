@@ -50,8 +50,8 @@ void main() {
 }
 
 class _FakeLogPrinter extends LogPrinterBase {
+  new();
   final List<LoggerObjectBase> printed = [];
-  _FakeLogPrinter();
 
   @override
   void printLog(LoggerObjectBase log) {

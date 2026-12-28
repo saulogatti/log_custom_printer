@@ -1,8 +1,8 @@
 // ignore_for_file: document_ignores, avoid_print
 
-import 'dart:io';
-
 import 'package:log_custom_printer/log_custom_printer.dart';
+
+import 'log_repository.dart';
 
 /// Example of how to use the log_custom_printer package.
 void main(List<String> arguments) {
@@ -24,21 +24,23 @@ void main(List<String> arguments) {
   /// Create a new person3 and say hello.
   final person3 = Person3(name: 'Jim', age: 22);
   person3.sayHello();
+  plogger.getAllLogs().then(print);
 }
 
-final LoggerPersistenceService plogger = registerLogPrinterColor(
+final LoggerPersistenceService plogger = registerLogPrinter(
+  LogPrinter(),
   config: const ConfigLog(enableLog: true),
-  cacheFilePath: '${Directory.current.path}/logs.json',
+  cacheRepository: LogRepository(),
 );
 
 /// Example of how to use the LoggerClassMixin to log messages.
 class Person with LoggerClassMixin {
+  /// The age of the person.
+  new({required this.name, required this.age});
+
   /// The name of the person.
   final String name;
   final int age;
-
-  /// The age of the person.
-  Person({required this.name, required this.age});
 
   /// Say hello to the person.
   void sayHello() {
@@ -48,7 +50,7 @@ class Person with LoggerClassMixin {
 
 /// Example of how to use the LoggerClassMixin to log messages.
 class Person2 extends Person {
-  Person2({required super.name, required super.age});
+  new({required super.name, required super.age});
 
   /// Say hello to the person.
   @override
@@ -59,7 +61,7 @@ class Person2 extends Person {
 }
 
 class Person3 extends Person {
-  Person3({required super.name, required super.age});
+  new({required super.name, required super.age});
   @override
   void sayHello() {
     logDebug('Hello, my name is $name and I am $age years old');

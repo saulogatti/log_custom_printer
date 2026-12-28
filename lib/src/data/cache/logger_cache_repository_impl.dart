@@ -16,6 +16,13 @@ final class LoggerCacheRepositoryImpl({
   /// Optional base directory for file persistence.
   final String? directoryToSave,
 }) implements ILoggerCacheRepository {
+  this {
+    if (directoryToSave != null) {
+      _loggerCache = LoggerCache(directoryToSave!, fileManagerType: FileManager());
+      _futureInitialization = _initialize();
+    }
+  }
+
   /// File cache manager.
   LoggerCache? _loggerCache;
 
@@ -24,13 +31,6 @@ final class LoggerCacheRepositoryImpl({
 
   /// Tracks persistent cache initialization.
   Future<void>? _futureInitialization;
-
-  this {
-    if (directoryToSave != null) {
-      _loggerCache = LoggerCache(directoryToSave!, fileManagerType: FileManager());
-      _futureInitialization = _initialize();
-    }
-  }
 
   /// Adds [log] to memory cache and optionally persists to disk.
   @override

@@ -13,26 +13,8 @@ class LoggerJsonListType({
   /// Defaults to 100.
   final int valueMaxNumberOfEntries = _defaultMaxNumberOfEntries,
 }) {
-  static const int _defaultMaxNumberOfEntries = 100;
-
-  /// Constructor map for type-name-based deserialization.
-  static final Map<EnumLoggerType, LoggerObjectBase Function(Map<String, dynamic>)>
-  _typeConstructors = {
-    EnumLoggerType.error: ErrorLog.fromJson,
-    EnumLoggerType.debug: DebugLog.fromJson,
-    EnumLoggerType.warning: WarningLog.fromJson,
-    EnumLoggerType.info: InfoLog.fromJson,
-  };
-
-  static const String _loggerJsonListKey = 'loggerJson';
-  static const String _typeKey = 'type';
-  static const String _valueMaxNumberOfEntriesKey = 'valueMaxNumberOfEntries';
-
-  /// Internal entries list.
-  final List<LoggerObjectBase> _loggerEntries = [];
-
   /// Creates an instance from JSON data.
-  factory LoggerJsonListType.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     final typeJson = json[_typeKey];
     if (typeJson != null && typeJson is String) {
       final type = EnumLoggerTypeExtension.fromString(typeJson);
@@ -56,6 +38,24 @@ class LoggerJsonListType({
     }
     throw LogException('Logger type not found in JSON: $json');
   }
+
+  static const int _defaultMaxNumberOfEntries = 100;
+
+  /// Constructor map for type-name-based deserialization.
+  static final Map<EnumLoggerType, LoggerObjectBase Function(Map<String, dynamic>)>
+  _typeConstructors = {
+    EnumLoggerType.error: ErrorLog.fromJson,
+    EnumLoggerType.debug: DebugLog.fromJson,
+    EnumLoggerType.warning: WarningLog.fromJson,
+    EnumLoggerType.info: InfoLog.fromJson,
+  };
+
+  static const String _loggerJsonListKey = 'loggerJson';
+  static const String _typeKey = 'type';
+  static const String _valueMaxNumberOfEntriesKey = 'valueMaxNumberOfEntries';
+
+  /// Internal entries list.
+  final List<LoggerObjectBase> _loggerEntries = [];
 
   /// Enum type of entries in this list.
   @JsonKey(includeFromJson: false, includeToJson: false)
