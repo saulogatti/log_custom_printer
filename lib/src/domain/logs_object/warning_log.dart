@@ -10,7 +10,7 @@ part 'warning_log.g.dart';
 @JsonSerializable()
 class WarningLog(super.message, {super.createdAt, super.typeClass}) extends LoggerObjectBase {
   /// Creates an instance from JSON.
-  factory WarningLog.fromJson(Map<String, dynamic> json) => _$WarningLogFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$WarningLogFromJson(json);
 
   @override
   LoggerAnsiColor getColor() {

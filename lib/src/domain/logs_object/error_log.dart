@@ -23,7 +23,7 @@ class ErrorLog(
   @ObjectConverter() final Object? object,
 }) extends LoggerObjectBase {
   /// Creates an instance from JSON.
-  factory ErrorLog.fromJson(Map<String, dynamic> json) => _$ErrorLogFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$ErrorLogFromJson(json);
 
   @override
   bool get alwaysPrint => true;

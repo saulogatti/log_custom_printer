@@ -68,14 +68,14 @@ class const LoggerAnsiColor({
   /// Selected ANSI color.
   required final EnumAnsiColors enumAnsiColors,
 }) {
+  /// Creates an instance from JSON.
+  factory fromJson(Map<String, dynamic> json) => _$LoggerAnsiColorFromJson(json);
+
   /// ANSI escape sequence prefix.
   static const ansiEsc = '\x1B[';
 
   /// ANSI reset sequence.
   static const ansiDefault = '${ansiEsc}0m';
-
-  /// Creates an instance from JSON.
-  factory LoggerAnsiColor.fromJson(Map<String, dynamic> json) => _$LoggerAnsiColorFromJson(json);
 
   /// Applies ANSI color to [msg].
   String call(String msg) {
