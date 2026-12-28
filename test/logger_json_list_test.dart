@@ -20,7 +20,7 @@ void main() {
     fileDebug.writeAsStringSync(jsonEncode(jsonTestDebug));
     fileInfo.writeAsStringSync(jsonEncode(jsonTestInfo));
     fileError.writeAsStringSync(jsonEncode(jsonTestError));
- 
+
     // Setup code if needed before each test test\data_logs\debug.json
   });
   tearDownAll(() {
@@ -32,7 +32,6 @@ void main() {
     fileDebug.deleteSync();
     fileInfo.deleteSync();
     fileError.deleteSync();
-   
   });
   group('LoggerJsonListType', () {
     test('decodes JSON WarningLog', () {
