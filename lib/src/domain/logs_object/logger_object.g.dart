@@ -17,17 +17,13 @@ LoggerObjectBase _$LoggerObjectBaseFromJson(Map<String, dynamic> json) =>
         tag: $checkedConvert('tagLog', (v) => v as String?),
       );
       $checkedConvert('className', (v) => val.className = v as String);
-      $checkedConvert(
-        'logCreationDate',
-        (v) => val.logCreationDate = DateTime.parse(v as String),
-      );
+      $checkedConvert('logCreationDate', (v) => val.logCreationDate = DateTime.parse(v as String));
       return val;
     }, fieldKeyMap: const {'tag': 'tagLog'});
 
-Map<String, dynamic> _$LoggerObjectBaseToJson(LoggerObjectBase instance) =>
-    <String, dynamic>{
-      'message': instance.message,
-      'className': instance.className,
-      'tagLog': instance.tag,
-      'logCreationDate': instance.logCreationDate.toIso8601String(),
-    };
+Map<String, dynamic> _$LoggerObjectBaseToJson(LoggerObjectBase instance) => <String, dynamic>{
+  'message': instance.message,
+  'className': instance.className,
+  'tagLog': instance.tag,
+  'logCreationDate': instance.logCreationDate.toIso8601String(),
+};

@@ -14,16 +14,12 @@ WarningLog _$WarningLogFromJson(Map<String, dynamic> json) =>
     $checkedCreate('WarningLog', json, ($checkedConvert) {
       final val = WarningLog($checkedConvert('message', (v) => v as String));
       $checkedConvert('className', (v) => val.className = v as String);
-      $checkedConvert(
-        'logCreationDate',
-        (v) => val.logCreationDate = DateTime.parse(v as String),
-      );
+      $checkedConvert('logCreationDate', (v) => val.logCreationDate = DateTime.parse(v as String));
       return val;
     });
 
-Map<String, dynamic> _$WarningLogToJson(WarningLog instance) =>
-    <String, dynamic>{
-      'message': instance.message,
-      'className': instance.className,
-      'logCreationDate': instance.logCreationDate.toIso8601String(),
-    };
+Map<String, dynamic> _$WarningLogToJson(WarningLog instance) => <String, dynamic>{
+  'message': instance.message,
+  'className': instance.className,
+  'logCreationDate': instance.logCreationDate.toIso8601String(),
+};

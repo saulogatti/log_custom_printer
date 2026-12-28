@@ -10,12 +10,11 @@ part of 'logger_json_list_type.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-Map<String, dynamic> _$LoggerJsonListTypeToJson(LoggerJsonListType instance) =>
-    <String, dynamic>{
-      'type': _$EnumLoggerTypeEnumMap[instance.type]!,
-      'valueMaxNumberOfEntries': instance.valueMaxNumberOfEntries,
-      'loggerJson': instance.loggerEntries.map((e) => e.toJson()).toList(),
-    };
+Map<String, dynamic> _$LoggerJsonListTypeToJson(LoggerJsonListType instance) => <String, dynamic>{
+  'type': _$EnumLoggerTypeEnumMap[instance.type]!,
+  'valueMaxNumberOfEntries': instance.valueMaxNumberOfEntries,
+  'loggerJson': instance.loggerEntries.map((e) => e.toJson()).toList(),
+};
 
 const _$EnumLoggerTypeEnumMap = {
   EnumLoggerType.error: 'error',

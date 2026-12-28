@@ -21,10 +21,9 @@ LoggerAnsiColor _$LoggerAnsiColorFromJson(Map<String, dynamic> json) =>
       return val;
     });
 
-Map<String, dynamic> _$LoggerAnsiColorToJson(LoggerAnsiColor instance) =>
-    <String, dynamic>{
-      'enumAnsiColors': _$EnumAnsiColorsEnumMap[instance.enumAnsiColors]!,
-    };
+Map<String, dynamic> _$LoggerAnsiColorToJson(LoggerAnsiColor instance) => <String, dynamic>{
+  'enumAnsiColors': _$EnumAnsiColorsEnumMap[instance.enumAnsiColors]!,
+};
 
 const _$EnumAnsiColorsEnumMap = {
   EnumAnsiColors.black: 'black',

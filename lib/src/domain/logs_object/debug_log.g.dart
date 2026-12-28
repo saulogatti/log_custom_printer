@@ -14,10 +14,7 @@ DebugLog _$DebugLogFromJson(Map<String, dynamic> json) =>
     $checkedCreate('DebugLog', json, ($checkedConvert) {
       final val = DebugLog($checkedConvert('message', (v) => v as String));
       $checkedConvert('className', (v) => val.className = v as String);
-      $checkedConvert(
-        'logCreationDate',
-        (v) => val.logCreationDate = DateTime.parse(v as String),
-      );
+      $checkedConvert('logCreationDate', (v) => val.logCreationDate = DateTime.parse(v as String));
       return val;
     });
 
