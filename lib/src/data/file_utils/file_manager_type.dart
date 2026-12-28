@@ -9,11 +9,11 @@ import 'dart:io';
 ///
 /// {@category Utilities}
 class FileManager implements IFileManagerType {
-  /// Path-based lock chain for concurrent operations.
-  final Map<String, Future<void>> _pathLocks = {};
-
   /// Creates a file manager.
   new();
+
+  /// Path-based lock chain for concurrent operations.
+  final Map<String, Future<void>> _pathLocks = {};
 
   @override
   Future<bool> createDirectory(String path) {
