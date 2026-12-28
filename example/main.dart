@@ -48,7 +48,7 @@ class Person with LoggerClassMixin {
 
 /// Example of how to use the LoggerClassMixin to log messages.
 class Person2 extends Person {
-  Person2({required super.name, required super.age});
+  new({required super.name, required super.age});
 
   /// Say hello to the person.
   @override
@@ -59,7 +59,7 @@ class Person2 extends Person {
 }
 
 class Person3 extends Person {
-  Person3({required super.name, required super.age});
+  new({required super.name, required super.age});
   @override
   void sayHello() {
     logDebug('Hello, my name is $name and I am $age years old');
