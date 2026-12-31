@@ -68,12 +68,10 @@ final class LoggerPersistenceService({
     final Map<String, GroupType> groupTypes = {};
     for (final log in allLogs) {
       final tag = log.tag!.toUpperCase();
-      if (groupTypes.containsKey(tag)) {
-        groupTypes[tag]!.addLog(log);
-      } else {
-        groupTypes[tag] = GroupType(name: tag);
-        groupTypes[tag]!.addLog(log);
-      }
+      groupTypes.putIfAbsent(tag, () => GroupType(name: tag));
+    }
+    for (final log in allLogs.reversed) {
+      groupTypes[log.tag!.toUpperCase()]!.addLog(log);
     }
     return groupTypes;
   }
