@@ -20,5 +20,12 @@ final class GroupType {
     mapLogs[log.enumLoggerType]?.addLogger(log);
   }
 
+  /// Sorts the group by log creation date, newest first.
+  void applySort() {
+    for (final loggerJsonListType in mapLogs.values) {
+      loggerJsonListType.applySort();
+    }
+  }
+
   Map<String, dynamic> toJson() => _$GroupTypeToJson(this);
 }

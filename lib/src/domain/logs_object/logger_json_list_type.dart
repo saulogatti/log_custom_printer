@@ -81,6 +81,11 @@ class LoggerJsonListType({
     }
   }
 
+  /// Sorts the list by log creation date, newest first.
+  void applySort() {
+    _loggerEntries.sort((a, b) => a.logCreationDate.isBefore(b.logCreationDate) ? 1 : -1);
+  }
+
   /// Merges [loggers] (newest first) into this list.
   ///
   /// Both lists are interleaved by [LoggerObjectBase.logCreationDate] so the result stays newest
