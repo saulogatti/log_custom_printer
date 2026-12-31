@@ -9,6 +9,7 @@
 - Feature: added `getLogPrinterService` to get the registered `LogPrinterService` from `get_it`.
 - Refactor: updated documentation to reflect the new features.
 - Fix: small bug fixes and stability improvements.
+- Added group type to the log object.
 
 ## 3.4.1
 

@@ -13,6 +13,7 @@ final class GroupType {
   final Map<EnumLoggerType, LoggerJsonListType> logs = {};
 
   void addLog(LoggerObjectBase log) {
+    logs[log.enumLoggerType] ??= LoggerJsonListType(type: log.enumLoggerType);
     logs[log.enumLoggerType]?.addLogger(log);
   }
 

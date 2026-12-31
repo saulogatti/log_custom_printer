@@ -2,6 +2,7 @@
 
 import 'package:log_custom_printer/log_custom_printer.dart';
 
+import 'group_person.dart';
 import 'log_repository.dart';
 
 /// Example of how to use the log_custom_printer package.
@@ -11,12 +12,18 @@ void main(List<String> arguments) {
 
   /// Listen to the log stream and print the logs to the console.
   plogger.logStream.listen((log) {
-    print(log.message);
+    print('Log stream: ${log.message}');
   });
 
   /// Create a new person and say hello.
   final person = Person(name: 'John', age: 20);
   person.sayHello();
+
+  final group1Person = Group1Person(person: person);
+  group1Person.sayHello();
+
+  final group2Person = Group2Person(person: person);
+  group2Person.sayHello();
 
   /// Create a new person2 and say hello.
   final person2 = Person2(name: 'Jane', age: 21);
@@ -27,10 +34,18 @@ void main(List<String> arguments) {
   person3.sayHello();
   plogger.getAllLogs().then((value) {
     for (final element in value) {
-      print('tag: ${element.tag}');
+      if (element.tag != null) {
+        print('tag: ${element.tag} $element');
+      }
     }
 
-    print(value);
+    print('All logs: ${value.length}');
+  });
+
+  plogger.getGroupTypes().then((value) {
+    for (final element in value.values) {
+      print('Group type: ${element.name} ${element.logs}');
+    }
   });
 }
 
@@ -49,8 +64,6 @@ class Person with LoggerClassMixin {
   final String name;
 
   final int age;
-  @override
-  String get groupName => 'Group 1 Person';
 
   /// Say hello to the person.
   void sayHello() {
@@ -66,8 +79,6 @@ class Person with LoggerClassMixin {
 /// Example of how to use the LoggerClassMixin to log messages.
 class Person2 extends Person {
   new({required super.name, required super.age});
-  @override
-  String get groupName => 'Group 2 Person';
 
   @override
   /// Say hello to the person.
@@ -85,7 +96,7 @@ class Person2 extends Person {
 class Person3 extends Person {
   new({required super.name, required super.age});
   @override
-  String get groupName => 'Group 3 Person';
+  String get groupName => 'Group 1';
   @override
   void sayHello() {
     logDebug('Hello, my name is $name and I am $age years old');

@@ -107,6 +107,9 @@ class LoggerJsonListType({
   /// Converts the instance to JSON map.
   Map<String, dynamic> toJson() => _$LoggerJsonListTypeToJson(this);
 
+  @override
+  String toString() => '''LoggerJsonListType($type: ${_loggerEntries.length})''';
+
   /// Appends [logger] at the end (oldest position) unless the list is full.
   void _appendOlderLogger(LoggerObjectBase logger) {
     if (_loggerEntries.length < valueMaxNumberOfEntries) {
