@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:log_custom_printer/log_custom_printer.dart';
 import 'package:test/test.dart';
@@ -312,9 +313,47 @@ void main() {
 
       final groups = await service.getGroupTypes();
 
+      expect(_messagesFor(groups['AUTH']!, EnumLoggerType.info), equals(['second', 'first']));
+    });
+
+    test('preserves repository order most recent first by group and type through JSON', () async {
+      await service.addLog(InfoLog('info first', tag: 'auth', createdAt: date4));
+      await service.addLog(InfoLog('other group', tag: 'db'));
+      await service.addLog(WarningLog('warning first', tag: 'auth', createdAt: date4));
+      await service.addLog(InfoLog('info second', tag: 'AUTH', createdAt: date1));
+      await service.addLog(WarningLog('warning second', tag: 'auth', createdAt: date1));
+
+      final groups = await service.getGroupTypes();
+      final group = groups['AUTH']!;
+      final restored = GroupType.fromJson(jsonDecode(jsonEncode(group)) as Map<String, dynamic>);
+
+      expect(groups.keys, equals(['AUTH', 'DB']));
+      for (final result in [group, restored]) {
+        expect(_messagesFor(result, EnumLoggerType.info), equals(['info first', 'info second']));
+        expect(
+          _messagesFor(result, EnumLoggerType.warning),
+          equals(['warning first', 'warning second']),
+        );
+      }
+    });
+
+    test('keeps the newest entries most recent first when a group exceeds its capacity', () async {
+      service.closeLogStream();
+      service = LoggerPersistenceService(
+        loggerPersistenceService: LoggerCacheRepositoryImpl(maxLogEntries: 150),
+      );
+      for (var i = 0; i < 105; i++) {
+        await service.addLog(InfoLog('log-$i', tag: 'auth'));
+        // Wait for the log to be added to the repository
+        // This is to ensure that the logs are added in the correct order
+        await Future.delayed(const Duration(milliseconds: 10));
+      }
+
+      final group = (await service.getGroupTypes())['AUTH']!;
+
       expect(
-        _messagesFor(groups['AUTH']!, EnumLoggerType.info),
-        unorderedEquals(['first', 'second']),
+        _messagesFor(group, EnumLoggerType.info),
+        equals(List.generate(100, (i) => 'log-$i').reversed.toList()),
       );
     });
 

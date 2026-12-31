@@ -68,12 +68,13 @@ final class LoggerPersistenceService({
     final Map<String, GroupType> groupTypes = {};
     for (final log in allLogs) {
       final tag = log.tag!.toUpperCase();
-      if (groupTypes.containsKey(tag)) {
-        groupTypes[tag]!.addLog(log);
-      } else {
-        groupTypes[tag] = GroupType(name: tag);
-        groupTypes[tag]!.addLog(log);
-      }
+      groupTypes.putIfAbsent(tag, () => GroupType(name: tag));
+      groupTypes[log.tag!.toUpperCase()]!.addLog(log);
+    }
+    for (final groupType in groupTypes.values) {
+      // Sort the group by log creation date, newest first.
+      // This is to ensure that the logs are displayed in the correct order.
+      groupType.applySort();
     }
     return groupTypes;
   }
