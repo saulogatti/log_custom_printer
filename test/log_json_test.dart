@@ -48,5 +48,23 @@ void main() {
       final infoLog = InfoLog.fromJson(json as Map<String, dynamic>);
       expect(infoLog.message, 'Teste de log');
     });
+    test('GroupType', () {
+      final groupType = GroupType(name: 'Teste de grupo');
+      final log = DebugLog('Teste de log');
+      groupType.addLog(log);
+      final String jsonString = jsonEncode(groupType);
+      expect(jsonString, isA<String>());
+      expect(jsonString.length, greaterThan(0));
+      final json = jsonDecode(jsonString);
+      expect(json, isA<Map<String, dynamic>>());
+      final groupType2 = GroupType.fromJson(json as Map<String, dynamic>);
+      expect(groupType2.name, 'Teste de grupo');
+      expect(groupType2.mapLogs.length, 1);
+      expect(groupType2.mapLogs[EnumLoggerType.debug]?.loggerEntries.first.message, 'Teste de log');
+      expect(
+        groupType2.mapLogs[EnumLoggerType.debug]?.loggerEntries.first.enumLoggerType,
+        EnumLoggerType.debug,
+      );
+    });
   });
 }

@@ -44,7 +44,7 @@ void main(List<String> arguments) {
 
   plogger.getGroupTypes().then((value) {
     for (final element in value.values) {
-      print('Group type: ${element.name} ${element.logs}');
+      print('Group type: ${element.name} ${element.mapLogs}');
     }
   });
 }

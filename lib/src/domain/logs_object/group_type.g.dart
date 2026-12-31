@@ -12,10 +12,29 @@ part of 'group_type.dart';
 
 GroupType _$GroupTypeFromJson(Map<String, dynamic> json) =>
     $checkedCreate('GroupType', json, ($checkedConvert) {
-      final val = GroupType(name: $checkedConvert('name', (v) => v as String));
+      final val = GroupType(
+        name: $checkedConvert('name', (v) => v as String),
+        mapLogs: $checkedConvert(
+          'mapLogs',
+          (v) => (v as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(
+              $enumDecode(_$EnumLoggerTypeEnumMap, k),
+              LoggerJsonListType.fromJson(e as Map<String, dynamic>),
+            ),
+          ),
+        ),
+      );
       return val;
     });
 
 Map<String, dynamic> _$GroupTypeToJson(GroupType instance) => <String, dynamic>{
+  'mapLogs': instance.mapLogs.map((k, e) => MapEntry(_$EnumLoggerTypeEnumMap[k]!, e.toJson())),
   'name': instance.name,
+};
+
+const _$EnumLoggerTypeEnumMap = {
+  EnumLoggerType.error: 'error',
+  EnumLoggerType.debug: 'debug',
+  EnumLoggerType.warning: 'warning',
+  EnumLoggerType.info: 'info',
 };

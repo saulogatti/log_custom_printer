@@ -197,8 +197,8 @@ void main() {
       expect(result.single.message, equals('weird'));
     });
 
-    test('searchLogByTag falls back to the message in the default tag', () async {
-      await service.addLog(InfoLog('payment approved'));
+    test('searchLogByTag uses the tag if it is provided', () async {
+      await service.addLog(InfoLog('payment approved', tag: 'payment'));
 
       final result = await service.searchLogByTag('payment');
 
@@ -240,6 +240,125 @@ void main() {
       expect(await service.getLogsByType(EnumLoggerType.debug), isEmpty);
     });
   });
+
+  group('LoggerPersistenceService.getGroupTypes', () {
+    test('returns an empty map when there are no logs', () async {
+      expect(await service.getGroupTypes(), isEmpty);
+    });
+
+    test('returns an empty map when every log has a null tag', () async {
+      await seed();
+
+      expect(await service.getGroupTypes(), isEmpty);
+    });
+
+    test('groups tagged logs under the uppercase tag name', () async {
+      await service.addLog(InfoLog('login ok', tag: 'auth'));
+      await service.addLog(WarningLog('cache miss', tag: 'storage'));
+
+      final groups = await service.getGroupTypes();
+
+      expect(groups.keys, unorderedEquals(['AUTH', 'STORAGE']));
+      expect(groups['AUTH']!.name, equals('AUTH'));
+      expect(groups['STORAGE']!.name, equals('STORAGE'));
+      expect(_messagesFor(groups['AUTH']!, EnumLoggerType.info), equals(['login ok']));
+      expect(_messagesFor(groups['STORAGE']!, EnumLoggerType.warning), equals(['cache miss']));
+    });
+
+    test('merges tags that differ only by case into one group', () async {
+      await service.addLog(InfoLog('first', tag: 'Auth'));
+      await service.addLog(InfoLog('second', tag: 'AUTH'));
+      await service.addLog(InfoLog('third', tag: 'auth'));
+
+      final groups = await service.getGroupTypes();
+
+      expect(groups.keys, equals(['AUTH']));
+      expect(
+        _messagesFor(groups['AUTH']!, EnumLoggerType.info),
+        unorderedEquals(['first', 'second', 'third']),
+      );
+    });
+
+    test('keeps separate groups for different tags', () async {
+      await service.addLog(InfoLog('login', tag: 'auth'));
+      await service.addLog(InfoLog('query', tag: 'db'));
+
+      final groups = await service.getGroupTypes();
+
+      expect(groups, hasLength(2));
+      expect(_messagesFor(groups['AUTH']!, EnumLoggerType.info), equals(['login']));
+      expect(_messagesFor(groups['DB']!, EnumLoggerType.info), equals(['query']));
+    });
+
+    test('splits a group by log type', () async {
+      await service.addLog(DebugLog('debug', tag: 'net'));
+      await service.addLog(InfoLog('info', tag: 'net'));
+      await service.addLog(WarningLog('warning', tag: 'net'));
+      await service.addLog(ErrorLog('error', StackTrace.empty, tag: 'net'));
+
+      final groups = await service.getGroupTypes();
+      final group = groups['NET']!;
+
+      expect(group.mapLogs.keys, unorderedEquals(EnumLoggerType.values));
+      expect(_messagesFor(group, EnumLoggerType.debug), equals(['debug']));
+      expect(_messagesFor(group, EnumLoggerType.info), equals(['info']));
+      expect(_messagesFor(group, EnumLoggerType.warning), equals(['warning']));
+      expect(_messagesFor(group, EnumLoggerType.error), equals(['error']));
+    });
+
+    test('keeps multiple logs of the same type in one group', () async {
+      await service.addLog(InfoLog('first', tag: 'auth', createdAt: date1));
+      await service.addLog(InfoLog('second', tag: 'auth', createdAt: date2));
+
+      final groups = await service.getGroupTypes();
+
+      expect(
+        _messagesFor(groups['AUTH']!, EnumLoggerType.info),
+        unorderedEquals(['first', 'second']),
+      );
+    });
+
+    test('ignores untagged logs while grouping tagged ones', () async {
+      await seed();
+      await service.addLog(InfoLog('login ok', tag: 'auth'));
+
+      final groups = await service.getGroupTypes();
+
+      expect(groups.keys, equals(['AUTH']));
+      expect(_messagesFor(groups['AUTH']!, EnumLoggerType.info), equals(['login ok']));
+    });
+
+    test('does not remove untagged logs from storage', () async {
+      await seed();
+      await service.addLog(InfoLog('login ok', tag: 'auth'));
+
+      await service.getGroupTypes();
+
+      expect(await service.getAllLogs(), hasLength(5));
+    });
+
+    test('returns an empty map after clearLogs', () async {
+      await service.addLog(InfoLog('login ok', tag: 'auth'));
+
+      await service.clearLogs();
+
+      expect(await service.getGroupTypes(), isEmpty);
+    });
+
+    test('groups logs whose tag is an empty string', () async {
+      await service.addLog(InfoLog('blank tag', tag: ''));
+
+      final groups = await service.getGroupTypes();
+
+      expect(groups.keys, equals(['']));
+      expect(groups['']!.name, equals(''));
+      expect(_messagesFor(groups['']!, EnumLoggerType.info), equals(['blank tag']));
+    });
+  });
+}
+
+List<String> _messagesFor(GroupType group, EnumLoggerType type) {
+  return group.mapLogs[type]?.loggerEntries.map((log) => log.message).toList() ?? [];
 }
 
 class _Alpha;

@@ -43,6 +43,8 @@ class LoggerObjectBase(
   late String className;
 
   /// Tags attached to the log.
+  /// This is the tag that will be used to search for the log.
+  /// If it is not provided, the tag will be null.
   @JsonKey(name: 'tagLog')
   final String? tag;
 
