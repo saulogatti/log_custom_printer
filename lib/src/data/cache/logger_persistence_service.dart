@@ -101,6 +101,6 @@ final class LoggerPersistenceService({
   Future<List<LoggerObjectBase>> searchLogByTag(String tag) async {
     final allLogs = await loggerPersistenceService.getAllLogs();
     final tagRegex = RegExp(r'\b' + RegExp.escape(tag) + r'\b');
-    return allLogs.where((log) => tagRegex.hasMatch(log.tag)).toList();
+    return allLogs.where((log) => tagRegex.hasMatch(log.tag ?? '')).toList();
   }
 }

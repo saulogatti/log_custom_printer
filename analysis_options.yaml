@@ -11,8 +11,7 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
-  
- 
+
   errors:
     # --- Erros: bug ou brecha de segurança ---------------------------------
     # BuildContext usado depois de um await (widget pode ter saído da árvore).
@@ -28,7 +27,7 @@ analyzer:
     null_check_on_nullable_type_parameter: error
     # Exceção engolida ou erro de programação tratado como fluxo normal.
     empty_catches: error
-    avoid_catching_errors: ignore 
+    avoid_catching_errors: ignore
     only_throw_errors: error
     throw_in_finally: error
     control_flow_in_finally: error
@@ -96,6 +95,7 @@ analyzer:
     unnecessary_const_in_enum_constructor: warning
     specify_nonobvious_local_variable_types: ignore
     avoid_slow_async_io: ignore
+    invalid_override_of_non_virtual_member: error
 
 linter:
   rules:

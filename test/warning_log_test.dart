@@ -68,7 +68,7 @@ void main() {
 
     test('toString returns formatted message with color', () {
       final log = WarningLog('Test message');
-      expect(log.toString(), equals(log.getMessage()));
+      expect(log.toString(), equals('${log.getStartLog()} - ${log.getMessage()}'));
     });
   });
 }

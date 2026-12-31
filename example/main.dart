@@ -6,6 +6,7 @@ import 'log_repository.dart';
 
 /// Example of how to use the log_custom_printer package.
 void main(List<String> arguments) {
+  print(arguments);
   print('Hello world: ${plogger.logStream}!');
 
   /// Listen to the log stream and print the logs to the console.
@@ -24,7 +25,13 @@ void main(List<String> arguments) {
   /// Create a new person3 and say hello.
   final person3 = Person3(name: 'Jim', age: 22);
   person3.sayHello();
-  plogger.getAllLogs().then(print);
+  plogger.getAllLogs().then((value) {
+    for (final element in value) {
+      print('tag: ${element.tag}');
+    }
+
+    print(value);
+  });
 }
 
 final LoggerPersistenceService plogger = registerLogPrinter(
@@ -40,28 +47,45 @@ class Person with LoggerClassMixin {
 
   /// The name of the person.
   final String name;
+
   final int age;
+  @override
+  String get groupName => 'Group 1 Person';
 
   /// Say hello to the person.
   void sayHello() {
     logInfo('Hello, my name is $name and I am $age years old');
+  }
+
+  @override
+  String toString() {
+    return 'Person: $name, $age';
   }
 }
 
 /// Example of how to use the LoggerClassMixin to log messages.
 class Person2 extends Person {
   new({required super.name, required super.age});
-
-  /// Say hello to the person.
   @override
+  String get groupName => 'Group 2 Person';
+
+  @override
+  /// Say hello to the person.
   @override
   void sayHello() {
     logWarning('Hello, my name is $name and I am $age years old');
+  }
+
+  @override
+  String toString() {
+    return 'Person2: $name, $age';
   }
 }
 
 class Person3 extends Person {
   new({required super.name, required super.age});
+  @override
+  String get groupName => 'Group 3 Person';
   @override
   void sayHello() {
     logDebug('Hello, my name is $name and I am $age years old');
@@ -72,5 +96,10 @@ class Person3 extends Person {
     } catch (e, stackTrace) {
       logError('Error', stackTrace, object: this);
     }
+  }
+
+  @override
+  String toString() {
+    return 'Person3: $name, $age';
   }
 }

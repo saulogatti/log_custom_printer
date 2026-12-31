@@ -21,6 +21,7 @@ class ErrorLog(
   super.createdAt,
   super.typeClass,
   @ObjectConverter() final Object? object,
+  super.tag,
 }) extends LoggerObjectBase {
   /// Creates an instance from JSON.
   factory fromJson(Map<String, dynamic> json) => _$ErrorLogFromJson(json);
