@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:log_custom_printer/src/domain/i_logger_cache_repository.dart';
 import 'package:log_custom_printer/src/domain/log_helpers/enum_logger_type.dart';
+import 'package:log_custom_printer/src/domain/logs_object/group_type.dart';
 import 'package:log_custom_printer/src/domain/logs_object/logger_object.dart';
 import 'package:log_custom_printer/src/domain/query/log_filter_engine.dart';
 import 'package:log_custom_printer/src/domain/query/log_query.dart';
@@ -60,6 +61,23 @@ final class LoggerPersistenceService({
     return logs;
   }
 
+  /// Returns a list of group types.
+  Future<Map<String, GroupType>> getGroupTypes() async {
+    final allLogs = await loggerPersistenceService.getAllLogs();
+    allLogs.removeWhere((log) => log.tag == null);
+    final Map<String, GroupType> groupTypes = {};
+    for (final log in allLogs) {
+      final tag = log.tag!.toUpperCase();
+      if (groupTypes.containsKey(tag)) {
+        groupTypes[tag]!.addLog(log);
+      } else {
+        groupTypes[tag] = GroupType(name: tag);
+        groupTypes[tag]!.addLog(log);
+      }
+    }
+    return groupTypes;
+  }
+
   /// Returns a log entry by ID.
   Future<LoggerObjectBase?> getLogById(int id) async {
     return await loggerPersistenceService.getLogById(id);
@@ -101,6 +119,6 @@ final class LoggerPersistenceService({
   Future<List<LoggerObjectBase>> searchLogByTag(String tag) async {
     final allLogs = await loggerPersistenceService.getAllLogs();
     final tagRegex = RegExp(r'\b' + RegExp.escape(tag) + r'\b');
-    return allLogs.where((log) => tagRegex.hasMatch(log.tag)).toList();
+    return allLogs.where((log) => tagRegex.hasMatch(log.tag ?? '')).toList();
   }
 }

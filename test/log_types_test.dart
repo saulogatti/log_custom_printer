@@ -74,11 +74,10 @@ void main() {
       expect(restored.logCreationDate, equals(fixedDate));
     });
 
-    test('builds a default tag that contains the message', () {
+    test('Default tag is null, when tag is not provided', () {
       final log = LoggerObjectBase('payment failed', typeClass: _Emitter);
 
-      expect(log.tag, contains('payment failed'));
-      expect(log.tag, contains('_Emitter'));
+      expect(log.tag, isNull);
     });
 
     test('getMessage prefixes the formatted timestamp', () {
@@ -151,10 +150,10 @@ void main() {
       );
     });
 
-    test('log types serialize only message, class and date', () {
+    test('log types serialize only message, tagLog, class and date', () {
       final json = WarningLog('m', createdAt: fixedDate).toJson();
 
-      expect(json.keys, unorderedEquals(['message', 'className', 'logCreationDate']));
+      expect(json.keys, unorderedEquals(['message', 'tagLog', 'className', 'logCreationDate']));
       expect(json['logCreationDate'], equals(fixedDate.toIso8601String()));
     });
   });

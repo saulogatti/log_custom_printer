@@ -12,14 +12,18 @@ part of 'info_log.dart';
 
 InfoLog _$InfoLogFromJson(Map<String, dynamic> json) =>
     $checkedCreate('InfoLog', json, ($checkedConvert) {
-      final val = InfoLog($checkedConvert('message', (v) => v as String));
+      final val = InfoLog(
+        $checkedConvert('message', (v) => v as String),
+        tag: $checkedConvert('tagLog', (v) => v as String?),
+      );
       $checkedConvert('className', (v) => val.className = v as String);
       $checkedConvert('logCreationDate', (v) => val.logCreationDate = DateTime.parse(v as String));
       return val;
-    });
+    }, fieldKeyMap: const {'tag': 'tagLog'});
 
 Map<String, dynamic> _$InfoLogToJson(InfoLog instance) => <String, dynamic>{
   'message': instance.message,
   'className': instance.className,
+  'tagLog': instance.tag,
   'logCreationDate': instance.logCreationDate.toIso8601String(),
 };

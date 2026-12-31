@@ -5,7 +5,7 @@ import 'package:log_custom_printer/log_custom_printer.dart';
 class LogPrinter extends LogPrinterBase {
   @override
   void printLog(LoggerObjectBase log) {
-    print(log);
+    print('LogPrinter: $log');
   }
 }
 

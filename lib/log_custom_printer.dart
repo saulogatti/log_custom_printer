@@ -78,6 +78,7 @@ export 'src/domain/log_printers/log_simple_print.dart';
 export 'src/domain/log_printers/log_with_color_print.dart';
 export 'src/domain/logs_object/debug_log.dart';
 export 'src/domain/logs_object/error_log.dart';
+export 'src/domain/logs_object/group_type.dart';
 export 'src/domain/logs_object/info_log.dart';
 export 'src/domain/logs_object/logger_object.dart';
 export 'src/domain/logs_object/warning_log.dart';

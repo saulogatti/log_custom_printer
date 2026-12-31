@@ -27,7 +27,7 @@ class LoggerObjectBase(
   @JsonKey(name: 'message') final String message, {
   DateTime? createdAt,
   Type? typeClass,
-  String? tag,
+  this.tag,
 }) extends LoggerObject {
   this
     : assert(
@@ -43,8 +43,10 @@ class LoggerObjectBase(
   late String className;
 
   /// Tags attached to the log.
+  /// This is the tag that will be used to search for the log.
+  /// If it is not provided, the tag will be null.
   @JsonKey(name: 'tagLog')
-  final String tag = tag ?? '$typeClass $tag \n $message';
+  final String? tag;
 
   /// Creation time of this log.
   @JsonKey(name: 'logCreationDate')
@@ -98,6 +100,6 @@ class LoggerObjectBase(
   Map<String, dynamic> toJson() => _$LoggerObjectBaseToJson(this);
   @override
   String toString() {
-    return getMessage();
+    return '${getStartLog()} - ${getMessage()}';
   }
 }

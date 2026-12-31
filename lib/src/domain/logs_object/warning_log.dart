@@ -8,7 +8,8 @@ part 'warning_log.g.dart';
 ///
 /// {@category Log Types}
 @JsonSerializable()
-class WarningLog(super.message, {super.createdAt, super.typeClass}) extends LoggerObjectBase {
+class WarningLog(super.message, {super.createdAt, super.typeClass, super.tag})
+    extends LoggerObjectBase {
   /// Creates an instance from JSON.
   factory fromJson(Map<String, dynamic> json) => _$WarningLogFromJson(json);
 

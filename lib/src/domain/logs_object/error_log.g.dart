@@ -19,15 +19,17 @@ ErrorLog _$ErrorLogFromJson(Map<String, dynamic> json) =>
           'object',
           (v) => _$JsonConverterFromJson<String, Object>(v, const ObjectConverter().fromJson),
         ),
+        tag: $checkedConvert('tagLog', (v) => v as String?),
       );
       $checkedConvert('className', (v) => val.className = v as String);
       $checkedConvert('logCreationDate', (v) => val.logCreationDate = DateTime.parse(v as String));
       return val;
-    });
+    }, fieldKeyMap: const {'tag': 'tagLog'});
 
 Map<String, dynamic> _$ErrorLogToJson(ErrorLog instance) => <String, dynamic>{
   'message': instance.message,
   'className': instance.className,
+  'tagLog': instance.tag,
   'logCreationDate': instance.logCreationDate.toIso8601String(),
   'stackTrace': const StackTraceConverter().toJson(instance.stackTrace),
   'object': const ObjectConverter().toJson(instance.object),

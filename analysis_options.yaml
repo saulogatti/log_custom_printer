@@ -1,19 +1,23 @@
 include: package:lints/recommended.yaml
-
 formatter:
   page_width: 100
+
 analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+    strict-inference: true
   exclude:
     - build/**
     - android/**
-    - ios/**
     - web/**
     - windows/**
-    - macos/**
-    - linux/**
-  
- 
+    - ios/**
+
   errors:
+    avoid_catching_errors: ignore
+    avoid_slow_async_io: ignore
+    specify_nonobvious_local_variable_types: ignore
     # --- Erros: bug ou brecha de segurança ---------------------------------
     # BuildContext usado depois de um await (widget pode ter saído da árvore).
     use_build_context_synchronously: error
@@ -28,7 +32,7 @@ analyzer:
     null_check_on_nullable_type_parameter: error
     # Exceção engolida ou erro de programação tratado como fluxo normal.
     empty_catches: error
-    avoid_catching_errors: ignore 
+
     only_throw_errors: error
     throw_in_finally: error
     control_flow_in_finally: error
@@ -94,8 +98,6 @@ analyzer:
     inference_failure_on_instance_creation: ignore
     unnecessary_primary_constructor_body: warning
     unnecessary_const_in_enum_constructor: warning
-    specify_nonobvious_local_variable_types: ignore
-    avoid_slow_async_io: ignore
 
 linter:
   rules:
