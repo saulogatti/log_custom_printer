@@ -17,3 +17,6 @@ dev_dependencies:
   test: ^1.34.0
   json_serializable: ^6.15.2
   lints: ^6.1.0
+  project_base:
+    git: https://github.com/saulogatti/project_base.git
+    version: ^1.0.0
