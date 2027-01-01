@@ -13,6 +13,16 @@ class LoggerJsonListType({
   /// Defaults to 100.
   final int valueMaxNumberOfEntries = _defaultMaxNumberOfEntries,
 }) {
+  this {
+    if (valueMaxNumberOfEntries < 1) {
+      throw ArgumentError.value(
+        valueMaxNumberOfEntries,
+        'valueMaxNumberOfEntries',
+        'Must be positive',
+      );
+    }
+  }
+
   /// Creates an instance from JSON data.
   factory fromJson(Map<String, dynamic> json) {
     final typeJson = json[_typeKey];
@@ -66,6 +76,15 @@ class LoggerJsonListType({
   @JsonKey(name: _loggerJsonListKey)
   List<LoggerObjectBase> get loggerEntries => List<LoggerObjectBase>.from(_loggerEntries);
 
+  /// Reuses this list when possible. Only reorder by date when trimming is necessary.
+  LoggerJsonListType withCapacity(int capacity) {
+    if (capacity == valueMaxNumberOfEntries) return this;
+    final result = LoggerJsonListType(type: type, valueMaxNumberOfEntries: capacity);
+    final entries = _loggerEntries.length > capacity ? newestFirst(_loggerEntries) : _loggerEntries;
+    result._loggerEntries.addAll(entries.take(capacity));
+    return result;
+  }
+
   /// Adds a new log entry at the beginning of the list.
   void addLogger(LoggerObjectBase logger) {
     if (_loggerEntries.length >= valueMaxNumberOfEntries) {
@@ -83,7 +102,17 @@ class LoggerJsonListType({
 
   /// Sorts the list by log creation date, newest first.
   void applySort() {
-    _loggerEntries.sort((a, b) => a.logCreationDate.isBefore(b.logCreationDate) ? 1 : -1);
+    _loggerEntries.setAll(0, newestFirst(_loggerEntries));
+  }
+
+  /// Keeps repository order for equal timestamps, even when List.sort is unstable.
+  static List<LoggerObjectBase> newestFirst(Iterable<LoggerObjectBase> logs) {
+    final indexed = logs.indexed.toList()
+      ..sort((a, b) {
+        final byDate = b.$2.logCreationDate.compareTo(a.$2.logCreationDate);
+        return byDate != 0 ? byDate : a.$1.compareTo(b.$1);
+      });
+    return [for (final (_, log) in indexed) log];
   }
 
   /// Merges [loggers] (newest first) into this list.

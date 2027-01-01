@@ -8,19 +8,28 @@ part 'group_type.g.dart';
 
 @JsonSerializable()
 final class GroupType {
-  new({required this.name, Map<EnumLoggerType, LoggerJsonListType>? mapLogs})
-    : mapLogs = mapLogs ?? {};
+  new({
+    required this.name,
+    this.maxLogEntries = 100,
+    Map<EnumLoggerType, LoggerJsonListType>? mapLogs,
+  }) : mapLogs =
+           mapLogs?.map((type, logs) => MapEntry(type, logs.withCapacity(maxLogEntries))) ?? {} {
+    if (maxLogEntries < 1) {
+      throw ArgumentError.value(maxLogEntries, 'maxLogEntries', 'Must be positive');
+    }
+  }
   factory fromJson(Map<String, dynamic> json) => _$GroupTypeFromJson(json);
 
   final Map<EnumLoggerType, LoggerJsonListType> mapLogs;
   final String name;
+  final int maxLogEntries;
 
-  void addLog(LoggerObjectBase log, [int maxLogEntries = 100]) {
-    mapLogs[log.enumLoggerType] ??= LoggerJsonListType(
+  void addLog(LoggerObjectBase log) {
+    final logs = mapLogs[log.enumLoggerType] ??= LoggerJsonListType(
       type: log.enumLoggerType,
       valueMaxNumberOfEntries: maxLogEntries,
     );
-    mapLogs[log.enumLoggerType]?.addLogger(log);
+    logs.addLogger(log);
   }
 
   /// Sorts the group by log creation date, newest first.
