@@ -52,7 +52,7 @@ class ErrorLog(
       }
     }
     if (object != null) {
-      strMessage.add(color.call('Object: $object'));
+      strMessage.add(withColor ? color.call('Object: $object') : 'Object: $object');
     }
     return strMessage.join('\n\t');
   }

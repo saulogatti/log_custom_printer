@@ -4,6 +4,38 @@ import 'package:log_custom_printer/src/domain/logs_object/logger_json_list_type.
 import 'package:test/test.dart';
 
 void main() {
+  test('groups and lists reject non-positive capacities', () {
+    for (final limit in [0, -1]) {
+      expect(() => GroupType(name: 'AUTH', maxLogEntries: limit), throwsArgumentError);
+      expect(
+        () => LoggerJsonListType(type: EnumLoggerType.info, valueMaxNumberOfEntries: limit),
+        throwsArgumentError,
+      );
+    }
+  });
+
+  test('group capacity applies to prefilled lists as well as new types', () {
+    final logs = LoggerJsonListType(type: EnumLoggerType.info)
+      ..addLogger(InfoLog('first'))
+      ..addLogger(InfoLog('second'));
+    final group = GroupType(name: 'AUTH', maxLogEntries: 1, mapLogs: {EnumLoggerType.info: logs})
+      ..addLog(InfoLog('third'));
+    expect(group.mapLogs[EnumLoggerType.info]!.loggerEntries.single.message, 'third');
+    expect(logs.loggerEntries, hasLength(2));
+  });
+
+  test('applySort sorts by date without reordering ties', () {
+    final list = LoggerJsonListType(type: EnumLoggerType.info);
+    for (var i = 0; i < 60; i++) {
+      list.addLogger(InfoLog('log-$i', createdAt: DateTime(2024, 1, 1 + i % 2)));
+    }
+    list.applySort();
+    expect(list.loggerEntries.map((log) => log.message), [
+      for (var i = 59; i >= 0; i -= 2) 'log-$i',
+      for (var i = 58; i >= 0; i -= 2) 'log-$i',
+    ]);
+  });
+
   group('EnumLoggerTypeExtension.fromString', () {
     test('accepts class names', () {
       expect(EnumLoggerTypeExtension.fromString('DebugLog'), equals(EnumLoggerType.debug));

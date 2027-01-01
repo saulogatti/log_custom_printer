@@ -17,6 +17,9 @@ final class LoggerCacheRepositoryImpl({
   final String? directoryToSave,
 }) implements ILoggerCacheRepository {
   this {
+    if (maxLogEntries < 1) {
+      throw ArgumentError.value(maxLogEntries, 'maxLogEntries', 'Must be positive');
+    }
     if (directoryToSave != null) {
       _loggerCache = LoggerCache(directoryToSave!, fileManagerType: FileManager());
       _futureInitialization = _initialize();
@@ -130,8 +133,9 @@ final class LoggerCacheRepositoryImpl({
       await _loggerCache!.futureInitialization.future;
       final allLogs = await _loggerCache!.readAllLogs();
       if (allLogs != null) {
-        // readAllLogs already returns each list newest first.
-        _loggerJsonList.addAll(allLogs);
+        _loggerJsonList.addAll(
+          allLogs.map((type, logs) => MapEntry(type, logs?.withCapacity(maxLogEntries))),
+        );
       }
     }
   }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:log_custom_printer/src/domain/i_logger_cache_repository.dart';
 import 'package:log_custom_printer/src/domain/log_helpers/enum_logger_type.dart';
 import 'package:log_custom_printer/src/domain/logs_object/group_type.dart';
+import 'package:log_custom_printer/src/domain/logs_object/logger_json_list_type.dart';
 import 'package:log_custom_printer/src/domain/logs_object/logger_object.dart';
 import 'package:log_custom_printer/src/domain/query/log_filter_engine.dart';
 import 'package:log_custom_printer/src/domain/query/log_query.dart';
@@ -64,17 +65,17 @@ final class LoggerPersistenceService({
   /// Returns a list of group types.
   Future<Map<String, GroupType>> getGroupTypes() async {
     final allLogs = await loggerPersistenceService.getAllLogs();
-    allLogs.removeWhere((log) => log.tag == null);
+    final tagged = LoggerJsonListType.newestFirst(allLogs.where((log) => log.tag != null));
+    final maxEntries = loggerPersistenceService.getMaxLogEntries();
     final Map<String, GroupType> groupTypes = {};
-    for (final log in allLogs) {
+    // Groups prepend entries, so insert oldest first.
+    for (final log in tagged.reversed) {
       final tag = log.tag!.toUpperCase();
-      groupTypes.putIfAbsent(tag, () => GroupType(name: tag));
-      groupTypes[log.tag!.toUpperCase()]!.addLog(log);
-    }
-    for (final groupType in groupTypes.values) {
-      // Sort the group by log creation date, newest first.
-      // This is to ensure that the logs are displayed in the correct order.
-      groupType.applySort();
+      final group = groupTypes.putIfAbsent(
+        tag,
+        () => GroupType(name: tag, maxLogEntries: maxEntries),
+      );
+      group.addLog(log);
     }
     return groupTypes;
   }

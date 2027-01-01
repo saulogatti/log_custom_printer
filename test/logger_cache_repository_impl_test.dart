@@ -62,6 +62,12 @@ void main() {
       expect(LoggerCacheRepositoryImpl(maxLogEntries: 7).getMaxLogEntries(), equals(7));
     });
 
+    test('rejects non-positive limits before opening the cache', () {
+      for (final limit in [0, -1]) {
+        expect(() => LoggerCacheRepositoryImpl(maxLogEntries: limit), throwsArgumentError);
+      }
+    });
+
     test('keeps only the newest maxLogEntries per type', () async {
       final limited = LoggerCacheRepositoryImpl(maxLogEntries: 3);
 
@@ -97,6 +103,28 @@ void main() {
         await tempDir.delete(recursive: true);
       }
     });
+
+    for (final limit in [2, 6]) {
+      test('uses limit $limit instead of persisted limit 3 on read and write', () async {
+        LoggerCacheRepositoryImpl open(int capacity) =>
+            LoggerCacheRepositoryImpl(maxLogEntries: capacity, directoryToSave: tempDir.path);
+        final writer = open(3);
+        for (final i in [2, 3, 1]) {
+          await writer.addLog(InfoLog('log-$i', createdAt: DateTime(2024, 1, i)));
+        }
+        final reopened = open(limit);
+        expect(
+          (await reopened.getAllLogs()).map((log) => log.message),
+          limit == 2 ? ['log-3', 'log-2'] : ['log-1', 'log-3', 'log-2'],
+        );
+        for (var i = 4; i <= 9; i++) {
+          await reopened.addLog(InfoLog('log-$i', createdAt: DateTime(2024, 1, i)));
+        }
+        final expected = List.generate(limit, (i) => 'log-${9 - i}');
+        expect((await reopened.getAllLogs()).map((log) => log.message), expected);
+        expect((await open(limit).getAllLogs()).map((log) => log.message), expected);
+      });
+    }
 
     test('writes one JSON file per log type', () async {
       final repository = LoggerCacheRepositoryImpl(

@@ -14,6 +14,7 @@ GroupType _$GroupTypeFromJson(Map<String, dynamic> json) =>
     $checkedCreate('GroupType', json, ($checkedConvert) {
       final val = GroupType(
         name: $checkedConvert('name', (v) => v as String),
+        maxLogEntries: $checkedConvert('maxLogEntries', (v) => (v as num?)?.toInt() ?? 100),
         mapLogs: $checkedConvert(
           'mapLogs',
           (v) => (v as Map<String, dynamic>?)?.map(
@@ -30,6 +31,7 @@ GroupType _$GroupTypeFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$GroupTypeToJson(GroupType instance) => <String, dynamic>{
   'mapLogs': instance.mapLogs.map((k, e) => MapEntry(_$EnumLoggerTypeEnumMap[k]!, e.toJson())),
   'name': instance.name,
+  'maxLogEntries': instance.maxLogEntries,
 };
 
 const _$EnumLoggerTypeEnumMap = {

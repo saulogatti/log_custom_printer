@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:log_custom_printer/log_custom_printer.dart';
 import 'package:test/test.dart';
@@ -337,24 +338,74 @@ void main() {
       }
     });
 
-    test('keeps the newest entries most recent first when a group exceeds its capacity', () async {
+    for (final (limit, count) in [(100, 100), (150, 105)]) {
+      test('keeps the newest $count of 105 entries with limit $limit', () async {
+        service.closeLogStream();
+        service = LoggerPersistenceService(
+          loggerPersistenceService: LoggerCacheRepositoryImpl(maxLogEntries: limit),
+        );
+        for (var i = 0; i < 105; i++) {
+          await service.addLog(
+            InfoLog(
+              'log-$i',
+              tag: 'auth',
+              createdAt: date1.add(Duration(seconds: i)),
+            ),
+          );
+        }
+        final group = (await service.getGroupTypes())['AUTH']!;
+        expect(
+          _messagesFor(group, EnumLoggerType.info),
+          List.generate(count, (i) => 'log-${104 - i}'),
+        );
+      });
+    }
+
+    test('preserves repository order across 100 equal timestamps', () async {
+      for (var i = 0; i < 100; i++) {
+        await service.addLog(InfoLog('log-$i', tag: 'auth', createdAt: date1));
+      }
+      final group = (await service.getGroupTypes())['AUTH']!;
+      expect(_messagesFor(group, EnumLoggerType.info), List.generate(100, (i) => 'log-${99 - i}'));
+    });
+
+    test('restores group capacity for new types and reads legacy groups', () {
+      final group = GroupType(name: 'AUTH', maxLogEntries: 1);
+      final restored = GroupType.fromJson(group.toJson())
+        ..addLog(InfoLog('first'))
+        ..addLog(InfoLog('second'));
+      expect(_messagesFor(restored, EnumLoggerType.info), ['second']);
+      expect(GroupType.fromJson({'name': 'AUTH'}).maxLogEntries, 100);
+    });
+
+    test('keeps the newest entries when reopening persisted logs with a smaller limit', () async {
+      final tempDir = await Directory.systemTemp.createTemp('logger_persistence_service_test');
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+      final writer = LoggerPersistenceService(
+        loggerPersistenceService: LoggerCacheRepositoryImpl(
+          maxLogEntries: 3,
+          directoryToSave: tempDir.path,
+        ),
+      );
+      await writer.addLog(InfoLog('first', tag: 'auth', createdAt: date1));
+      await writer.addLog(InfoLog('second', tag: 'auth', createdAt: date2));
+      await writer.addLog(InfoLog('third', tag: 'auth', createdAt: date3));
+      writer.closeLogStream();
+
       service.closeLogStream();
       service = LoggerPersistenceService(
-        loggerPersistenceService: LoggerCacheRepositoryImpl(maxLogEntries: 150),
+        loggerPersistenceService: LoggerCacheRepositoryImpl(
+          maxLogEntries: 2,
+          directoryToSave: tempDir.path,
+        ),
       );
-      for (var i = 0; i < 105; i++) {
-        await service.addLog(InfoLog('log-$i', tag: 'auth'));
-        // Wait for the log to be added to the repository
-        // This is to ensure that the logs are added in the correct order
-        await Future.delayed(const Duration(milliseconds: 10));
-      }
-
       final group = (await service.getGroupTypes())['AUTH']!;
 
-      expect(
-        _messagesFor(group, EnumLoggerType.info),
-        equals(List.generate(100, (i) => 'log-$i').reversed.toList()),
-      );
+      expect(_messagesFor(group, EnumLoggerType.info), equals(['third', 'second']));
     });
 
     test('ignores untagged logs while grouping tagged ones', () async {
