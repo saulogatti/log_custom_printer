@@ -4,6 +4,11 @@
 
 - Changed code syntax to the new version of Dart.
 
+## 3.5.2
+
+- Fix: removed the color from the `ErrorLog` object when the `object` parameter is not null.
+- Fix: small bug fixes and stability improvements.
+
 ## 3.5.1
 
 - Fix: Remove in pubspec library git dependency.

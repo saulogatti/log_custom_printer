@@ -199,7 +199,7 @@ void main() {
       expect(message, endsWith('failure'));
     });
 
-    test('appends a non-null object in red', () {
+    test('appends a non-null object and not color', () {
       final message = ErrorLog(
         'failure',
         StackTrace.empty,
@@ -208,7 +208,8 @@ void main() {
       ).getMessage(withColor: false);
 
       expect(message, startsWith('03/02/2024 04:05:06.007 failure'));
-      expect(message, endsWith('${_ansiEscape}31mObject: payload${LoggerAnsiColor.ansiDefault}'));
+      expect(message, endsWith('Object: payload'));
+      expect(message, isNot(contains(_ansiEscape)));
     });
   });
 }
