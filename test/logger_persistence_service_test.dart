@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:log_custom_printer/log_custom_printer.dart';
 import 'package:test/test.dart';
@@ -355,6 +356,36 @@ void main() {
         _messagesFor(group, EnumLoggerType.info),
         equals(List.generate(100, (i) => 'log-${5 + i}').reversed.toList()),
       );
+    });
+
+    test('keeps the newest entries when reopening persisted logs with a smaller limit', () async {
+      final tempDir = await Directory.systemTemp.createTemp('logger_persistence_service_test');
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+      final writer = LoggerPersistenceService(
+        loggerPersistenceService: LoggerCacheRepositoryImpl(
+          maxLogEntries: 3,
+          directoryToSave: tempDir.path,
+        ),
+      );
+      await writer.addLog(InfoLog('first', tag: 'auth', createdAt: date1));
+      await writer.addLog(InfoLog('second', tag: 'auth', createdAt: date2));
+      await writer.addLog(InfoLog('third', tag: 'auth', createdAt: date3));
+      writer.closeLogStream();
+
+      service.closeLogStream();
+      service = LoggerPersistenceService(
+        loggerPersistenceService: LoggerCacheRepositoryImpl(
+          maxLogEntries: 2,
+          directoryToSave: tempDir.path,
+        ),
+      );
+      final group = (await service.getGroupTypes())['AUTH']!;
+
+      expect(_messagesFor(group, EnumLoggerType.info), equals(['third', 'second']));
     });
 
     test('ignores untagged logs while grouping tagged ones', () async {

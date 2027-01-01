@@ -65,8 +65,19 @@ final class LoggerPersistenceService({
   Future<Map<String, GroupType>> getGroupTypes() async {
     final allLogs = await loggerPersistenceService.getAllLogs();
     allLogs.removeWhere((log) => log.tag == null);
+    // Group oldest first: each group prepends new entries and evicts the last
+    // one on overflow, so feeding newest first (the repository order) would
+    // discard the newest logs when the stored entries exceed the current
+    // limit, e.g. after reopening persisted logs with a smaller
+    // maxLogEntries. The index tie-break keeps the repository's
+    // newest-first order for logs sharing a creation date.
+    final indexedLogs = allLogs.indexed.toList()
+      ..sort((a, b) {
+        final byDate = a.$2.logCreationDate.compareTo(b.$2.logCreationDate);
+        return byDate != 0 ? byDate : b.$1.compareTo(a.$1);
+      });
     final Map<String, GroupType> groupTypes = {};
-    for (final log in allLogs) {
+    for (final log in indexedLogs.map((entry) => entry.$2)) {
       final tag = log.tag!.toUpperCase();
       groupTypes.putIfAbsent(tag, () => GroupType(name: tag));
       groupTypes[log.tag!.toUpperCase()]!.addLog(log, loggerPersistenceService.getMaxLogEntries());
