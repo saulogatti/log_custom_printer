@@ -35,6 +35,7 @@ class LoggerObjectBase(
         'Message cannot be empty or whitespace only',
       ) {
     className = typeClass?.toString() ?? runtimeType.toString();
+    logCreationDate = createdAt ?? DateTime.now();
   }
 
   factory fromJson(Map<String, dynamic> json) => _$LoggerObjectBaseFromJson(json);

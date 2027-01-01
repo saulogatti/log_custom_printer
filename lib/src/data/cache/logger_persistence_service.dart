@@ -69,7 +69,7 @@ final class LoggerPersistenceService({
     for (final log in allLogs) {
       final tag = log.tag!.toUpperCase();
       groupTypes.putIfAbsent(tag, () => GroupType(name: tag));
-      groupTypes[log.tag!.toUpperCase()]!.addLog(log);
+      groupTypes[log.tag!.toUpperCase()]!.addLog(log, loggerPersistenceService.getMaxLogEntries());
     }
     for (final groupType in groupTypes.values) {
       // Sort the group by log creation date, newest first.

@@ -15,8 +15,11 @@ final class GroupType {
   final Map<EnumLoggerType, LoggerJsonListType> mapLogs;
   final String name;
 
-  void addLog(LoggerObjectBase log) {
-    mapLogs[log.enumLoggerType] ??= LoggerJsonListType(type: log.enumLoggerType);
+  void addLog(LoggerObjectBase log, [int maxLogEntries = 100]) {
+    mapLogs[log.enumLoggerType] ??= LoggerJsonListType(
+      type: log.enumLoggerType,
+      valueMaxNumberOfEntries: maxLogEntries,
+    );
     mapLogs[log.enumLoggerType]?.addLogger(log);
   }
 

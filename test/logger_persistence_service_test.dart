@@ -340,7 +340,7 @@ void main() {
     test('keeps the newest entries most recent first when a group exceeds its capacity', () async {
       service.closeLogStream();
       service = LoggerPersistenceService(
-        loggerPersistenceService: LoggerCacheRepositoryImpl(maxLogEntries: 150),
+        loggerPersistenceService: LoggerCacheRepositoryImpl(maxLogEntries: 100),
       );
       for (var i = 0; i < 105; i++) {
         await service.addLog(InfoLog('log-$i', tag: 'auth'));
@@ -353,7 +353,7 @@ void main() {
 
       expect(
         _messagesFor(group, EnumLoggerType.info),
-        equals(List.generate(100, (i) => 'log-$i').reversed.toList()),
+        equals(List.generate(100, (i) => 'log-${5 + i}').reversed.toList()),
       );
     });
 
